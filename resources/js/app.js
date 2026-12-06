@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+    initStickyNavbar();
     initPasswordToggles();
     initDrawers();
     initConfirmDialogs();
@@ -7,6 +8,25 @@ document.addEventListener('DOMContentLoaded', () => {
     initCsvDropzone();
     initLiveHaversinePreview();
 });
+
+function initStickyNavbar() {
+    const header = document.querySelector('[data-sticky-navbar]');
+    if (!header) {
+        return;
+    }
+
+    const syncScrollState = () => {
+        const isScrolled = window.scrollY > 8;
+        header.classList.toggle('bg-[#003F3B]', !isScrolled);
+        header.classList.toggle('bg-[#003F3B]/85', isScrolled);
+        header.classList.toggle('backdrop-blur-md', isScrolled);
+        header.classList.toggle('shadow-sm', isScrolled);
+        header.setAttribute('data-scrolled', isScrolled ? 'true' : 'false');
+    };
+
+    syncScrollState();
+    window.addEventListener('scroll', syncScrollState, { passive: true });
+}
 
 function initPasswordToggles() {
     document.querySelectorAll('[data-password-toggle]').forEach((button) => {

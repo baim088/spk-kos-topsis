@@ -285,24 +285,24 @@
         @endif
 
         {{-- CTA Section --}}
-        <section class="rounded-[20px] bg-[#003F3B] px-6 py-8 text-white sm:px-8 sm:py-10">
+        <section class="rounded-[20px] border border-[#087A4D]/25 bg-[#E8F6EF] px-6 py-8 text-[#172B29] sm:px-8 sm:py-10">
             <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
                 <div class="max-w-xl space-y-2">
-                    <h2 class="font-heading text-xl font-bold sm:text-2xl">Siap Membandingkan Pilihan Kos?</h2>
-                    <p class="text-sm leading-relaxed text-white/85">
+                    <h2 class="font-heading text-xl font-bold text-[#172B29] sm:text-2xl">Siap Membandingkan Pilihan Kos?</h2>
+                    <p class="text-sm leading-relaxed text-[#526461]">
                         Atur filter pencarian dan bobot prioritas Anda untuk mendapatkan urutan rekomendasi kos terbaik beserta rincian perhitungannya.
                     </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-3">
                     <a
                         href="{{ route('rekomendasi.form') }}"
-                        class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-[#087A4D] px-6 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#06643F] focus-visible:outline-2 focus-visible:outline-[#34C985]"
+                        class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-[#087A4D] px-6 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#06643F]"
                     >
                         Mulai Cari Rekomendasi
                     </a>
                     <a
                         href="#kriteria-penilaian"
-                        class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg border border-white/25 bg-[#00534C] px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#00534C]/80 focus-visible:outline-2 focus-visible:outline-[#34C985]"
+                        class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg border border-[#087A4D]/35 bg-white px-5 text-sm font-semibold text-[#172B29] transition-colors duration-150 hover:bg-[#F3F6F5]"
                     >
                         Lihat Bobot Kriteria
                     </a>

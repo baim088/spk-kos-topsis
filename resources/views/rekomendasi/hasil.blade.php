@@ -153,17 +153,17 @@
                 @endif
 
                 {{-- Banner Transparansi Detail Perhitungan --}}
-                <section class="rounded-2xl bg-[#003F3B] p-6 text-white">
+                <section class="rounded-2xl border border-[#087A4D]/25 bg-[#E8F6EF] p-6 text-[#172B29]">
                     <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                         <div class="space-y-2">
-                            <h2 class="font-heading text-lg font-bold">Ingin Mengetahui Bagaimana Nilai Preferensi (V) Dihitung?</h2>
-                            <p class="text-sm text-white/85">
+                            <h2 class="font-heading text-lg font-bold text-[#172B29]">Ingin Mengetahui Bagaimana Nilai Preferensi (V) Dihitung?</h2>
+                            <p class="text-sm text-[#526461]">
                                 Telusuri enam tahap perhitungan matematis mulai dari matriks keputusan awal hingga solusi ideal positif dan negatif.
                             </p>
                         </div>
                         <a
                             href="{{ route('rekomendasi.detail') }}"
-                            class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-[#087A4D] px-5 text-sm font-semibold text-white hover:bg-[#06643F] focus-visible:outline-2 focus-visible:outline-[#34C985]"
+                            class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-[#087A4D] px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#06643F]"
                         >
                             Lihat Detail Perhitungan TOPSIS
                         </a>
