@@ -7,7 +7,7 @@
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="flex min-h-screen flex-col bg-[#F3F6F5] text-[#172B29] antialiased">
+<body class="flex min-h-dvh flex-col bg-[#F3F6F5] text-[#172B29] antialiased">
     <a href="#public-main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#087A4D] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">
         Langsung ke konten utama
     </a>
@@ -131,7 +131,7 @@
     </div>
 
     <main id="public-main" class="flex-1">
-        <div class="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
+        <div class="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:pt-6 lg:pb-10">
             @if (session('error'))
                 <div class="mb-6">
                     <x-alert type="danger" :message="session('error')" />

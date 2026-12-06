@@ -7,12 +7,12 @@
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-[#F3F6F5] text-[#172B29] antialiased">
+<body class="min-h-dvh bg-[#F3F6F5] text-[#172B29] antialiased">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#087A4D] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">
         Langsung ke konten utama
     </a>
 
-    <main id="main-content" class="flex min-h-screen flex-col items-center justify-center px-4 py-10">
+    <main id="main-content" class="flex min-h-dvh flex-col items-center justify-center px-4 py-10">
         {{ $slot }}
     </main>
 </body>

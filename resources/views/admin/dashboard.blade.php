@@ -15,9 +15,6 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-3">
-                <span class="rounded-lg border border-[#E5ECE9] bg-white px-3.5 py-2 text-xs font-medium text-[#526461]">
-                    {{ now()->locale('id')->translatedFormat('l, d F Y') }}
-                </span>
                 <a
                     href="{{ route('rekomendasi.form') }}"
                     class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#087A4D] px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#06643F]"

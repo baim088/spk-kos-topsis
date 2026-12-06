@@ -7,12 +7,12 @@
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-[#F3F6F5] text-[#172B29] antialiased">
+<body class="min-h-dvh bg-[#F3F6F5] text-[#172B29] antialiased">
     <a href="#admin-main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#087A4D] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">
         Langsung ke konten admin
     </a>
 
-    <div class="min-h-screen lg:flex">
+    <div class="min-h-dvh lg:flex">
         {{-- Sidebar Desktop --}}
         <aside class="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-60 lg:flex-col lg:bg-[#003F3B] lg:text-white">
             @include('layouts.partials.admin-sidebar-content')
@@ -42,7 +42,7 @@
         </div>
 
         {{-- Konten Utama --}}
-        <div class="flex min-h-screen flex-1 flex-col lg:pl-60">
+        <div class="flex min-h-dvh flex-1 flex-col lg:pl-60">
             <header class="sticky top-0 z-30 flex items-center justify-between border-b border-[#E5ECE9] bg-white px-4 py-3 lg:hidden">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 font-heading text-base font-bold text-[#172B29]">
                     <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#003F3B] text-white">
