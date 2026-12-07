@@ -48,7 +48,7 @@
                 </form>
             </section>
 
-            <aside class="space-y-6 lg:sticky lg:top-6 lg:col-span-4">
+            <aside class="space-y-6 lg:sticky lg:top-20 lg:col-span-4">
                 <section class="rounded-2xl border border-[#E5ECE9] bg-white p-5 space-y-4">
                     <div class="flex items-center justify-between gap-2">
                         <h2 class="font-heading text-sm font-semibold text-[#172B29]">Sebaran Bobot Aktif</h2>

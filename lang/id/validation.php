@@ -5,6 +5,8 @@ return [
         'numeric' => ':attribute harus bernilai antara :min dan :max.',
     ],
     'boolean' => ':attribute harus bernilai benar atau salah.',
+    'confirmed' => 'Konfirmasi :attribute tidak cocok.',
+    'current_password' => ':attribute saat ini tidak sesuai.',
     'decimal' => ':attribute maksimal memiliki :decimal angka di belakang koma.',
     'email' => ':attribute harus berupa alamat email yang valid.',
     'enum' => ':attribute yang dipilih tidak valid.',
@@ -27,8 +29,10 @@ return [
     'url' => ':attribute harus berupa URL yang valid.',
 
     'attributes' => [
+        'name' => 'Nama lengkap',
         'email' => 'Email',
-        'password' => 'Kata sandi',
+        'current_password' => 'Kata sandi saat ini',
+        'password' => 'Kata sandi baru',
         'kampus_nama' => 'Nama kampus',
         'kampus_lat' => 'Latitude kampus',
         'kampus_lng' => 'Longitude kampus',

@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     initStickyNavbar();
+    initUserMenus();
     initInteractiveFlowCards();
     initPasswordToggles();
     initDrawers();
@@ -49,6 +50,42 @@ function initStickyNavbar() {
 
     syncScrollState();
     window.addEventListener('scroll', syncScrollState, { passive: true });
+}
+
+function initUserMenus() {
+    document.querySelectorAll('[data-user-menu]').forEach((container) => {
+        const trigger = container.querySelector('[data-user-menu-trigger]');
+        const panel = container.querySelector('[data-user-menu-panel]');
+        if (!trigger || !panel) {
+            return;
+        }
+
+        const setOpen = (open, restoreFocus = false) => {
+            panel.classList.toggle('hidden', !open);
+            trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (!open && restoreFocus) {
+                trigger.focus();
+            }
+        };
+
+        trigger.addEventListener('click', (event) => {
+            event.stopPropagation();
+            const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+            setOpen(!isOpen, false);
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!container.contains(event.target)) {
+                setOpen(false, false);
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') {
+                setOpen(false, true);
+            }
+        });
+    });
 }
 
 function initInteractiveFlowCards() {

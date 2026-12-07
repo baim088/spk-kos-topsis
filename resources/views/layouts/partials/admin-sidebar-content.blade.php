@@ -92,25 +92,3 @@
         </ul>
     </div>
 </nav>
-
-<div class="border-t border-white/10 px-3 py-4 space-y-3">
-    @auth
-        <div class="rounded-lg bg-[#00534C]/60 px-3 py-2.5">
-            <p class="truncate text-sm font-medium text-white">{{ auth()->user()->name }}</p>
-            <p class="truncate text-xs text-white/75">{{ auth()->user()->email }}</p>
-        </div>
-
-        <form method="POST" action="{{ route('logout') }}">
-            @csrf
-            <button
-                type="submit"
-                class="flex min-h-[44px] w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium text-white/90 transition-colors duration-150 hover:bg-[#991B1B]/80 hover:text-white focus-visible:outline-2 focus-visible:outline-[#34C985]"
-            >
-                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />
-                </svg>
-                <span>Keluar</span>
-            </button>
-        </form>
-    @endauth
-</div>
