@@ -87,7 +87,7 @@
                         <p class="mt-1 text-xs text-[#526461]">{{ $peringkatPertama['alamat'] }}</p>
 
                         <div class="mt-4 rounded-xl border border-[#E5ECE9] bg-[#F3F6F5] p-4">
-                            <p class="text-xs font-medium text-[#526461]">Nilai Preferensi Default (V)</p>
+                            <p class="text-xs font-medium text-[#526461]">Nilai Preferensi Default (V<sub>i</sub>)</p>
                             <p class="mt-1 text-3xl font-bold text-[#087A4D] tabular-nums">
                                 {{ number_format((float) $peringkatPertama['preferensi'], 4, ',', '.') }}
                             </p>
@@ -357,7 +357,7 @@
                                 <th scope="col" class="px-4 py-3.5">Jenis</th>
                                 <th scope="col" class="px-4 py-3.5 text-right">Harga Sewa</th>
                                 <th scope="col" class="px-4 py-3.5 text-right">Jarak</th>
-                                <th scope="col" class="px-4 py-3.5 text-right">Skor Preferensi (V)</th>
+                                <th scope="col" class="px-4 py-3.5 text-right">Skor Preferensi (V<sub>i</sub>)</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-[#E5ECE9] bg-white">

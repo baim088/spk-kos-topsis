@@ -87,7 +87,7 @@
         <div class="flex flex-col justify-between gap-4 border-t border-[#E5ECE9] pt-4 lg:w-64 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
             <div class="space-y-2.5">
                 <div>
-                    <p class="text-xs font-medium text-[#526461]">Nilai Preferensi (V)</p>
+                    <p class="text-xs font-medium text-[#526461]">Nilai Preferensi (V<sub>i</sub>)</p>
                     <p class="mt-0.5 text-3xl font-bold text-[#087A4D] tabular-nums">
                         {{ number_format((float) $item['preferensi'], 4, ',', '.') }}
                     </p>

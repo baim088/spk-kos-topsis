@@ -181,7 +181,7 @@
                         </div>
 
                         <div>
-                            <p class="text-xs text-[#526461]">Nilai Preferensi Relatif (V)</p>
+                            <p class="text-xs text-[#526461]">Nilai Preferensi Relatif (V<sub>i</sub>)</p>
                             <p class="mt-1 text-3xl font-bold text-[#087A4D] tabular-nums">
                                 {{ number_format((float) $sesiItem['preferensi'], 4, ',', '.') }}
                             </p>

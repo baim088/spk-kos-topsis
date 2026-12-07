@@ -260,7 +260,7 @@
             <div class="rounded-2xl border border-[#E5ECE9] bg-white p-5">
                 <h3 class="font-heading text-sm font-semibold text-[#172B29]">Transparansi Penuh</h3>
                 <p class="mt-1.5 text-xs leading-relaxed text-[#526461]">
-                    Setiap hasil rekomendasi disertai rincian lengkap enam tahapan perhitungan TOPSIS dari matriks X hingga nilai V.
+                    Setiap hasil rekomendasi disertai rincian lengkap enam tahapan perhitungan TOPSIS dari matriks X hingga nilai V<sub>i</sub>.
                 </p>
             </div>
         </section>

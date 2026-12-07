@@ -68,7 +68,7 @@
                 <a href="#tahap-2" class="rounded-lg bg-[#F3F6F5] px-3 py-1.5 text-xs font-semibold text-[#172B29] hover:bg-[#E8F6EF] hover:text-[#087A4D]">2. Normalisasi R</a>
                 <a href="#tahap-3" class="rounded-lg bg-[#F3F6F5] px-3 py-1.5 text-xs font-semibold text-[#172B29] hover:bg-[#E8F6EF] hover:text-[#087A4D]">3. Terbobot Y</a>
                 <a href="#tahap-4" class="rounded-lg bg-[#F3F6F5] px-3 py-1.5 text-xs font-semibold text-[#172B29] hover:bg-[#E8F6EF] hover:text-[#087A4D]">4. Solusi A<sup>+</sup> / A<sup>&minus;</sup></a>
-                <a href="#tahap-5-6" class="rounded-lg bg-[#F3F6F5] px-3 py-1.5 text-xs font-semibold text-[#172B29] hover:bg-[#E8F6EF] hover:text-[#087A4D]">5&ndash;6. Jarak D<sup>+</sup> / D<sup>&minus;</sup> &amp; Preferensi V</a>
+                <a href="#tahap-5-6" class="rounded-lg bg-[#F3F6F5] px-3 py-1.5 text-xs font-semibold text-[#172B29] hover:bg-[#E8F6EF] hover:text-[#087A4D]">5&ndash;6. Jarak D<sup>+</sup> / D<sup>&minus;</sup> &amp; Preferensi V<sub>i</sub></a>
             </nav>
 
             <x-alert type="info">
@@ -236,7 +236,7 @@
             </x-tabel-matriks>
 
             {{-- Tahap 5 & 6: Jarak Solusi Ideal, Nilai Preferensi, dan Peringkat --}}
-            <x-tabel-matriks id="tahap-5-6" title="Tahap 5 dan 6: Jarak Solusi Ideal (D⁺, D⁻), Nilai Preferensi (V), dan Peringkat" stepNumber="5-6">
+            <x-tabel-matriks id="tahap-5-6" title="Tahap 5 dan 6: Jarak Solusi Ideal (D⁺, D⁻), Nilai Preferensi (Vᵢ), dan Peringkat" stepNumber="5-6">
                 <x-slot:formulaSlot>
                     D<sub>i</sub><sup>&plusmn;</sup> = &radic;&sum;(y<sub>ij</sub> &minus; A<sub>j</sub><sup>&plusmn;</sup>)<sup>2</sup> &nbsp;&middot;&nbsp; V<sub>i</sub> = D<sub>i</sub><sup>&minus;</sup> / (D<sub>i</sub><sup>+</sup> + D<sub>i</sub><sup>&minus;</sup>)
                 </x-slot:formulaSlot>
@@ -289,12 +289,12 @@
                             <p class="text-sm leading-relaxed text-[#526461]">
                                 Berdasarkan evaluasi {{ count($barisKos) }} alternatif kos dengan {{ count($kriteriaList) }} kriteria aktif,
                                 <strong class="text-[#172B29]">{{ $terbaik['nama'] }}</strong> menempati peringkat tertinggi dengan nilai preferensi
-                                <strong class="text-[#087A4D] tabular-nums">V = {{ number_format((float) $terbaik['preferensi'], 4, ',', '.') }}</strong>
+                                <strong class="text-[#087A4D] tabular-nums">V<sub>i</sub> = {{ number_format((float) $terbaik['preferensi'], 4, ',', '.') }}</strong>
                                 (D<sup>+</sup> = <span class="tabular-nums">{{ number_format((float) $terbaik['d_plus'], 4, ',', '.') }}</span>,
                                 D<sup>&minus;</sup> = <span class="tabular-nums">{{ number_format((float) $terbaik['d_minus'], 4, ',', '.') }}</span>)
                                 @if ($kedua !== null)
                                     mengungguli <strong class="text-[#172B29]">{{ $kedua['nama'] }}</strong>
-                                    (V = <span class="tabular-nums">{{ number_format((float) $kedua['preferensi'], 4, ',', '.') }}</span>).
+                                    (V<sub>i</sub> = <span class="tabular-nums">{{ number_format((float) $kedua['preferensi'], 4, ',', '.') }}</span>).
                                 @endif
                             </p>
                         </div>

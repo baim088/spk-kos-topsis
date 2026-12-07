@@ -96,8 +96,8 @@
 
                 <x-alert type="success">
                     <strong>{{ $terbaik['nama'] }}</strong> menempati peringkat #1 dengan nilai preferensi tertinggi
-                    <strong class="tabular-nums">V = {{ number_format((float) $terbaik['preferensi'], 4, ',', '.') }}</strong>.
-                    Nilai V adalah skor relatif TOPSIS (0 sampai 1) untuk kumpulan alternatif dan bobot pada sesi ini, bukan probabilitas atau ulasan penghuni. Jika terdapat nilai V yang sama, kos dengan harga lebih murah diurutkan lebih tinggi.
+                    <strong class="tabular-nums">V<sub>i</sub> = {{ number_format((float) $terbaik['preferensi'], 4, ',', '.') }}</strong>.
+                    Nilai V<sub>i</sub> adalah skor relatif TOPSIS (0 sampai 1) untuk kumpulan alternatif dan bobot pada sesi ini, bukan probabilitas atau ulasan penghuni. Jika terdapat nilai V<sub>i</sub> yang sama, kos dengan harga lebih murah diurutkan lebih tinggi.
                 </x-alert>
 
                 <div class="space-y-4">
@@ -156,7 +156,7 @@
                 <section class="rounded-2xl border border-[#087A4D]/25 bg-[#E8F6EF] p-6 text-[#172B29]">
                     <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                         <div class="space-y-2">
-                            <h2 class="font-heading text-lg font-bold text-[#172B29]">Ingin Mengetahui Bagaimana Nilai Preferensi (V) Dihitung?</h2>
+                            <h2 class="font-heading text-lg font-bold text-[#172B29]">Ingin Mengetahui Bagaimana Nilai Preferensi (V<sub>i</sub>) Dihitung?</h2>
                             <p class="text-sm text-[#526461]">
                                 Telusuri enam tahap perhitungan matematis mulai dari matriks keputusan awal hingga solusi ideal positif dan negatif.
                             </p>
