@@ -101,6 +101,17 @@ class AuthTest extends TestCase
         ]);
 
         $this->actingAs($admin)
+            ->get('/admin/profil')
+            ->assertOk()
+            ->assertSee('Edit Profil Administrator')
+            ->assertSee('Administrator');
+
+        $this->actingAs($admin)
+            ->get('/admin/password')
+            ->assertOk()
+            ->assertSee('Edit Password Administrator');
+
+        $this->actingAs($admin)
             ->put('/admin/profil', [
                 'name' => 'Admin Baru',
                 'email' => 'baru@spkkos.test',
