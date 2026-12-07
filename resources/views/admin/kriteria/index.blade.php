@@ -6,20 +6,11 @@
             <span class="font-medium text-[#172B29]">Data Kriteria</span>
         </nav>
 
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-                <h1 class="font-heading text-2xl font-bold text-[#172B29] sm:text-3xl">Data Kriteria</h1>
-                <p class="mt-1 text-sm text-[#526461]">
-                    Kelola kriteria penentu keputusan metode TOPSIS, bobot preferensi, dan tipe Manfaat/Biaya.
-                </p>
-            </div>
-
-            <a
-                href="{{ route('admin.kriteria.create') }}"
-                class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-[#087A4D] px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#06643F]"
-            >
-                Tambah Kriteria
-            </a>
+        <div>
+            <h1 class="font-heading text-2xl font-bold text-[#172B29] sm:text-3xl">Data Kriteria</h1>
+            <p class="mt-1 text-sm text-[#526461]">
+                Kelola kriteria penentu keputusan metode TOPSIS, bobot preferensi, dan tipe Manfaat/Biaya.
+            </p>
         </div>
 
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -85,42 +76,70 @@
         </section>
 
         {{-- Filter & Tabel Daftar Kriteria --}}
-        <section class="rounded-2xl border border-[#E5ECE9] bg-white">
-            <div class="flex flex-col gap-3 border-b border-[#E5ECE9] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-                <div>
-                    <h2 class="font-heading text-base font-semibold text-[#172B29]">Daftar Kriteria Penilaian TOPSIS</h2>
-                    <p class="text-xs text-[#526461]">Konfigurasi bobot preferensi dan orientasi Manfaat/Biaya.</p>
+        <section class="overflow-hidden rounded-2xl border border-[#E5ECE9] bg-white">
+            <div class="space-y-4 border-b border-[#E5ECE9] p-4 sm:p-5">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h2 class="font-heading text-base font-semibold text-[#172B29]">Daftar Kriteria Penilaian TOPSIS</h2>
+                            <span class="rounded-full bg-[#F3F6F5] px-2.5 py-0.5 text-xs font-medium text-[#526461] tabular-nums">
+                                {{ $daftarKriteria->count() }} kriteria
+                            </span>
+                        </div>
+                        <p class="mt-0.5 text-xs text-[#526461]">Konfigurasi bobot preferensi dan orientasi Manfaat/Biaya.</p>
+                    </div>
+
+                    <a
+                        href="{{ route('admin.kriteria.create') }}"
+                        class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-[#087A4D] px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#06643F]"
+                    >
+                        Tambah Kriteria
+                    </a>
                 </div>
 
-                <form method="GET" action="{{ route('admin.kriteria.index') }}" class="flex flex-wrap items-center gap-2">
-                    <label for="cari-kriteria" class="sr-only">Cari kode atau nama kriteria</label>
-                    <input
-                        id="cari-kriteria"
-                        name="cari"
-                        type="search"
-                        value="{{ $kataKunci }}"
-                        placeholder="Cari kode atau nama..."
-                        class="min-h-[40px] rounded-lg border border-[#74827F] bg-white px-3 text-xs text-[#172B29]"
-                    >
-                    <label for="filter-tipe" class="sr-only">Filter tipe kriteria</label>
-                    <select
-                        id="filter-tipe"
-                        name="tipe"
-                        class="min-h-[40px] rounded-lg border border-[#74827F] bg-white px-3 text-xs text-[#172B29]"
-                    >
-                        <option value="">Semua Tipe</option>
-                        @foreach ($tipeOptions as $opsi)
-                            <option value="{{ $opsi->value }}" @selected($tipeFilter === $opsi->value)>{{ $opsi->shortLabel() }}</option>
-                        @endforeach
-                    </select>
-                    <button type="submit" class="inline-flex min-h-[40px] items-center rounded-lg bg-[#087A4D] px-3.5 text-xs font-semibold text-white hover:bg-[#06643F]">
-                        Filter
-                    </button>
-                    @if ($kataKunci !== '' || $tipeFilter !== '')
-                        <a href="{{ route('admin.kriteria.index') }}" class="inline-flex min-h-[40px] items-center rounded-lg border border-[#E5ECE9] px-3 text-xs font-medium text-[#172B29] hover:bg-[#F3F6F5]">
-                            Reset
-                        </a>
-                    @endif
+                <form method="GET" action="{{ route('admin.kriteria.index') }}" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:flex lg:items-center">
+                    <div class="sm:col-span-2 lg:min-w-[220px] lg:flex-1">
+                        <label for="cari-kriteria" class="sr-only">Cari kode atau nama kriteria</label>
+                        <input
+                            id="cari-kriteria"
+                            name="cari"
+                            type="search"
+                            value="{{ $kataKunci }}"
+                            placeholder="Cari kode atau nama..."
+                            class="min-h-[40px] w-full rounded-lg border border-[#74827F] bg-white px-3 text-xs text-[#172B29] placeholder:text-[#526461]/70 focus:border-[#087A4D] focus:outline-none focus:ring-2 focus:ring-[#34C985]/30"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="filter-tipe" class="sr-only">Filter tipe kriteria</label>
+                        <select
+                            id="filter-tipe"
+                            name="tipe"
+                            class="min-h-[40px] w-full rounded-lg border border-[#74827F] bg-white px-3 text-xs text-[#172B29] focus:border-[#087A4D] focus:outline-none focus:ring-2 focus:ring-[#34C985]/30 lg:w-44"
+                        >
+                            <option value="">Semua Tipe</option>
+                            @foreach ($tipeOptions as $opsi)
+                                <option value="{{ $opsi->value }}" @selected($tipeFilter === $opsi->value)>{{ $opsi->shortLabel() }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div class="flex items-center gap-2 sm:col-span-2 lg:col-span-1 lg:shrink-0">
+                        <button
+                            type="submit"
+                            class="inline-flex min-h-[40px] flex-1 items-center justify-center rounded-lg bg-[#087A4D] px-4 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#06643F] lg:flex-none"
+                        >
+                            Filter
+                        </button>
+                        @if ($kataKunci !== '' || $tipeFilter !== '')
+                            <a
+                                href="{{ route('admin.kriteria.index') }}"
+                                class="inline-flex min-h-[40px] flex-1 items-center justify-center rounded-lg border border-[#E5ECE9] px-3.5 text-xs font-medium text-[#172B29] transition-colors duration-150 hover:bg-[#F3F6F5] lg:flex-none"
+                            >
+                                Reset
+                            </a>
+                        @endif
+                    </div>
                 </form>
             </div>
 

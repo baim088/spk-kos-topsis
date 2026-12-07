@@ -6,28 +6,11 @@
             <span class="font-medium text-[#172B29]">Data Kos</span>
         </nav>
 
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-                <h1 class="font-heading text-2xl font-bold text-[#172B29] sm:text-3xl">Data Kos</h1>
-                <p class="mt-1 text-sm text-[#526461]">
-                    Kelola data alternatif tempat kos mahasiswa, verifikasi kelengkapan nilai kriteria, dan jarak kampus.
-                </p>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-3">
-                <a
-                    href="{{ route('admin.impor.create') }}"
-                    class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#087A4D] bg-white px-4 text-sm font-semibold text-[#087A4D] transition-colors duration-150 hover:bg-[#E8F6EF]"
-                >
-                    Impor CSV
-                </a>
-                <a
-                    href="{{ route('admin.kos.create') }}"
-                    class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#087A4D] px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#06643F]"
-                >
-                    Tambah Kos
-                </a>
-            </div>
+        <div>
+            <h1 class="font-heading text-2xl font-bold text-[#172B29] sm:text-3xl">Data Kos</h1>
+            <p class="mt-1 text-sm text-[#526461]">
+                Kelola data alternatif tempat kos mahasiswa, verifikasi kelengkapan nilai kriteria, dan jarak kampus.
+            </p>
         </div>
 
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -51,14 +34,31 @@
         {{-- Filter & Tabel Daftar Data Kos (Konsep Container Seragam Data Kriteria) --}}
         <section class="overflow-hidden rounded-2xl border border-[#E5ECE9] bg-white">
             <div class="space-y-4 border-b border-[#E5ECE9] p-4 sm:p-5">
-                <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h2 class="font-heading text-base font-semibold text-[#172B29]">Daftar Alternatif Data Kos</h2>
-                        <p class="text-xs text-[#526461]">Kelola data kos, jarak kampus Haversine, dan kelengkapan nilai kriteria TOPSIS.</p>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h2 class="font-heading text-base font-semibold text-[#172B29]">Daftar Alternatif Data Kos</h2>
+                            <span class="rounded-full bg-[#F3F6F5] px-2.5 py-0.5 text-xs font-medium text-[#526461] tabular-nums">
+                                {{ $daftarKos->total() }} alternatif
+                            </span>
+                        </div>
+                        <p class="mt-0.5 text-xs text-[#526461]">Kelola data kos, jarak kampus Haversine, dan kelengkapan nilai kriteria TOPSIS.</p>
                     </div>
-                    <p class="shrink-0 text-xs font-medium text-[#526461] tabular-nums">
-                        Menampilkan {{ $daftarKos->total() }} alternatif
-                    </p>
+
+                    <div class="flex flex-wrap items-center gap-2.5 sm:shrink-0">
+                        <a
+                            href="{{ route('admin.impor.create') }}"
+                            class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#087A4D] bg-white px-4 text-sm font-semibold text-[#087A4D] transition-colors duration-150 hover:bg-[#E8F6EF]"
+                        >
+                            Impor CSV
+                        </a>
+                        <a
+                            href="{{ route('admin.kos.create') }}"
+                            class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#087A4D] px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#06643F]"
+                        >
+                            Tambah Kos
+                        </a>
+                    </div>
                 </div>
 
                 <form method="GET" action="{{ route('admin.kos.index') }}" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:flex lg:items-center">
