@@ -194,13 +194,13 @@
                             <div class="rounded-xl border border-[#E5ECE9] bg-[#F3F6F5] p-3">
                                 <p class="text-[11px] text-[#526461]">Solusi Ideal (+)</p>
                                 <p class="mt-0.5 font-bold text-[#172B29] tabular-nums">
-                                    D+ {{ number_format((float) $sesiItem['d_plus'], 4, ',', '.') }}
+                                    D<sup>+</sup> {{ number_format((float) $sesiItem['d_plus'], 4, ',', '.') }}
                                 </p>
                             </div>
                             <div class="rounded-xl border border-[#E5ECE9] bg-[#F3F6F5] p-3">
-                                <p class="text-[11px] text-[#526461]">Solusi Ideal (-)</p>
+                                <p class="text-[11px] text-[#526461]">Solusi Ideal (&minus;)</p>
                                 <p class="mt-0.5 font-bold text-[#172B29] tabular-nums">
-                                    D- {{ number_format((float) $sesiItem['d_minus'], 4, ',', '.') }}
+                                    D<sup>&minus;</sup> {{ number_format((float) $sesiItem['d_minus'], 4, ',', '.') }}
                                 </p>
                             </div>
                         </div>

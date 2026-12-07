@@ -98,8 +98,8 @@
                         <div class="h-full rounded-full bg-[#087A4D]" style="width: {{ $persentase }}%"></div>
                     </div>
                     <div class="flex justify-between text-[11px] text-[#526461] tabular-nums">
-                        <span>D+: {{ number_format((float) $item['d_plus'], 4, ',', '.') }}</span>
-                        <span>D-: {{ number_format((float) $item['d_minus'], 4, ',', '.') }}</span>
+                        <span>D<sup>+</sup>: {{ number_format((float) $item['d_plus'], 4, ',', '.') }}</span>
+                        <span>D<sup>&minus;</sup>: {{ number_format((float) $item['d_minus'], 4, ',', '.') }}</span>
                     </div>
                 </div>
             </div>

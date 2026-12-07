@@ -211,7 +211,7 @@
         </section>
 
         <x-alert type="info">
-            Kriteria bertipe <strong>Biaya (Cost)</strong> meminimalkan nilai solusi ideal positif (A+ = min), sedangkan kriteria <strong>Manfaat (Benefit)</strong> memaksimalkan nilai solusi ideal positif (A+ = max).
+            Kriteria bertipe <strong>Biaya (Cost)</strong> meminimalkan nilai solusi ideal positif (A<sup>+</sup> = min), sedangkan kriteria <strong>Manfaat (Benefit)</strong> memaksimalkan nilai solusi ideal positif (A<sup>+</sup> = max).
         </x-alert>
     </div>
 </x-admin-layout>

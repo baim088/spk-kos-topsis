@@ -67,8 +67,8 @@
                 <a href="#tahap-1" class="rounded-lg bg-[#F3F6F5] px-3 py-1.5 text-xs font-semibold text-[#172B29] hover:bg-[#E8F6EF] hover:text-[#087A4D]">1. Matriks X</a>
                 <a href="#tahap-2" class="rounded-lg bg-[#F3F6F5] px-3 py-1.5 text-xs font-semibold text-[#172B29] hover:bg-[#E8F6EF] hover:text-[#087A4D]">2. Normalisasi R</a>
                 <a href="#tahap-3" class="rounded-lg bg-[#F3F6F5] px-3 py-1.5 text-xs font-semibold text-[#172B29] hover:bg-[#E8F6EF] hover:text-[#087A4D]">3. Terbobot Y</a>
-                <a href="#tahap-4" class="rounded-lg bg-[#F3F6F5] px-3 py-1.5 text-xs font-semibold text-[#172B29] hover:bg-[#E8F6EF] hover:text-[#087A4D]">4. Solusi A+ / A-</a>
-                <a href="#tahap-5-6" class="rounded-lg bg-[#F3F6F5] px-3 py-1.5 text-xs font-semibold text-[#172B29] hover:bg-[#E8F6EF] hover:text-[#087A4D]">5-6. Jarak D+ / D- &amp; Preferensi V</a>
+                <a href="#tahap-4" class="rounded-lg bg-[#F3F6F5] px-3 py-1.5 text-xs font-semibold text-[#172B29] hover:bg-[#E8F6EF] hover:text-[#087A4D]">4. Solusi A<sup>+</sup> / A<sup>&minus;</sup></a>
+                <a href="#tahap-5-6" class="rounded-lg bg-[#F3F6F5] px-3 py-1.5 text-xs font-semibold text-[#172B29] hover:bg-[#E8F6EF] hover:text-[#087A4D]">5&ndash;6. Jarak D<sup>+</sup> / D<sup>&minus;</sup> &amp; Preferensi V</a>
             </nav>
 
             <x-alert type="info">
@@ -76,7 +76,10 @@
             </x-alert>
 
             {{-- Tahap 1: Matriks Keputusan --}}
-            <x-tabel-matriks id="tahap-1" title="Tahap 1: Matriks Keputusan (X)" stepNumber="1" formula="X = [x_ij]">
+            <x-tabel-matriks id="tahap-1" title="Tahap 1: Matriks Keputusan (X)" stepNumber="1">
+                <x-slot:formulaSlot>
+                    X = [x<sub>ij</sub>]
+                </x-slot:formulaSlot>
                 <x-slot:description>
                     Nilai asli setiap alternatif yang lolos filter beserta pembagi Euclidean untuk tiap kolom kriteria.
                 </x-slot:description>
@@ -113,7 +116,7 @@
                     </tbody>
                     <tfoot class="bg-[#F3F6F5] text-xs font-semibold text-[#172B29]">
                         <tr>
-                            <td class="whitespace-nowrap px-4 py-3">Pembagi Euclidean (akar jumlah x_ij^2)</td>
+                            <td class="whitespace-nowrap px-4 py-3">Pembagi Euclidean (&radic;&sum; x<sub>ij</sub><sup>2</sup>)</td>
                             @foreach ($kriteriaList as $krit)
                                 <td class="whitespace-nowrap px-4 py-3 text-right tabular-nums">
                                     {{ number_format((float) $matriks['pembagi'][$krit['id']], 4, ',', '.') }}
@@ -125,7 +128,10 @@
             </x-tabel-matriks>
 
             {{-- Tahap 2: Matriks Normalisasi --}}
-            <x-tabel-matriks id="tahap-2" title="Tahap 2: Matriks Normalisasi (R)" stepNumber="2" formula="r_ij = x_ij / akar(jumlah x_ij^2)">
+            <x-tabel-matriks id="tahap-2" title="Tahap 2: Matriks Normalisasi (R)" stepNumber="2">
+                <x-slot:formulaSlot>
+                    r<sub>ij</sub> = x<sub>ij</sub> / &radic;(&sum; x<sub>ij</sub><sup>2</sup>)
+                </x-slot:formulaSlot>
                 <x-slot:description>
                     Normalisasi vektor untuk menyamakan skala antar kriteria. Jika seluruh nilai pada suatu kolom bernilai nol, nilai normalisasi kolom tersebut adalah 0,0000.
                 </x-slot:description>
@@ -155,7 +161,10 @@
             </x-tabel-matriks>
 
             {{-- Tahap 3: Matriks Normalisasi Terbobot --}}
-            <x-tabel-matriks id="tahap-3" title="Tahap 3: Matriks Normalisasi Terbobot (Y)" stepNumber="3" formula="y_ij = w_j * r_ij">
+            <x-tabel-matriks id="tahap-3" title="Tahap 3: Matriks Normalisasi Terbobot (Y)" stepNumber="3">
+                <x-slot:formulaSlot>
+                    y<sub>ij</sub> = w<sub>j</sub> &times; r<sub>ij</sub>
+                </x-slot:formulaSlot>
                 <x-slot:description>
                     Perkalian matriks normalisasi dengan bobot ternormalisasi:
                     @foreach ($kriteriaList as $krit)
@@ -169,7 +178,7 @@
                             <th scope="col" class="px-4 py-3">Alternatif</th>
                             @foreach ($kriteriaList as $krit)
                                 <th scope="col" class="whitespace-nowrap px-4 py-3 text-right">
-                                    {{ $krit['kode'] }} (w={{ number_format((float) $krit['bobot_normal'], 4, ',', '.') }})
+                                    {{ $krit['kode'] }} (w<sub>j</sub>={{ number_format((float) $krit['bobot_normal'], 4, ',', '.') }})
                                 </th>
                             @endforeach
                         </tr>
@@ -190,7 +199,10 @@
             </x-tabel-matriks>
 
             {{-- Tahap 4: Solusi Ideal Positif & Negatif --}}
-            <x-tabel-matriks id="tahap-4" title="Tahap 4: Solusi Ideal Positif (A+) dan Negatif (A-)" stepNumber="4" formula="Benefit: max/min | Cost: min/max">
+            <x-tabel-matriks id="tahap-4" title="Tahap 4: Solusi Ideal Positif (A⁺) dan Negatif (A⁻)" stepNumber="4">
+                <x-slot:formulaSlot>
+                    A<sup>+</sup>: max (Benefit), min (Cost) &nbsp;|&nbsp; A<sup>&minus;</sup>: min (Benefit), max (Cost)
+                </x-slot:formulaSlot>
                 <table class="min-w-full divide-y divide-[#E5ECE9] text-left text-sm">
                     <thead class="bg-[#F3F6F5] text-xs font-semibold text-[#526461]">
                         <tr>
@@ -204,7 +216,7 @@
                     </thead>
                     <tbody class="divide-y divide-[#E5ECE9] bg-white">
                         <tr class="bg-[#E8F6EF]/40">
-                            <td class="whitespace-nowrap px-4 py-3 font-semibold text-[#087A4D]">Solusi Ideal Positif (A+)</td>
+                            <td class="whitespace-nowrap px-4 py-3 font-semibold text-[#087A4D]">Solusi Ideal Positif (A<sup>+</sup>)</td>
                             @foreach ($kriteriaList as $krit)
                                 <td class="whitespace-nowrap px-4 py-3 text-right font-semibold text-[#087A4D] tabular-nums">
                                     {{ number_format((float) $matriks['ideal_positif'][$krit['id']], 4, ',', '.') }}
@@ -212,7 +224,7 @@
                             @endforeach
                         </tr>
                         <tr class="bg-[#FEE2E2]/30">
-                            <td class="whitespace-nowrap px-4 py-3 font-semibold text-[#991B1B]">Solusi Ideal Negatif (A-)</td>
+                            <td class="whitespace-nowrap px-4 py-3 font-semibold text-[#991B1B]">Solusi Ideal Negatif (A<sup>&minus;</sup>)</td>
                             @foreach ($kriteriaList as $krit)
                                 <td class="whitespace-nowrap px-4 py-3 text-right font-semibold text-[#991B1B] tabular-nums">
                                     {{ number_format((float) $matriks['ideal_negatif'][$krit['id']], 4, ',', '.') }}
@@ -224,16 +236,19 @@
             </x-tabel-matriks>
 
             {{-- Tahap 5 & 6: Jarak Solusi Ideal, Nilai Preferensi, dan Peringkat --}}
-            <x-tabel-matriks id="tahap-5-6" title="Tahap 5 dan 6: Jarak Solusi Ideal (D+, D-), Nilai Preferensi (V), dan Peringkat" stepNumber="5-6" formula="V_i = D-_i / (D+_i + D-_i)">
+            <x-tabel-matriks id="tahap-5-6" title="Tahap 5 dan 6: Jarak Solusi Ideal (D⁺, D⁻), Nilai Preferensi (V), dan Peringkat" stepNumber="5-6">
+                <x-slot:formulaSlot>
+                    D<sub>i</sub><sup>&plusmn;</sup> = &radic;&sum;(y<sub>ij</sub> &minus; A<sub>j</sub><sup>&plusmn;</sup>)<sup>2</sup> &nbsp;&middot;&nbsp; V<sub>i</sub> = D<sub>i</sub><sup>&minus;</sup> / (D<sub>i</sub><sup>+</sup> + D<sub>i</sub><sup>&minus;</sup>)
+                </x-slot:formulaSlot>
                 <table class="min-w-full divide-y divide-[#E5ECE9] text-left text-sm">
                     <thead class="bg-[#F3F6F5] text-xs font-semibold text-[#526461]">
                         <tr>
                             <th scope="col" class="px-4 py-3">Peringkat</th>
                             <th scope="col" class="px-4 py-3">Nama Kos</th>
-                            <th scope="col" class="px-4 py-3 text-right">Jarak Ideal Positif (D+)</th>
-                            <th scope="col" class="px-4 py-3 text-right">Jarak Ideal Negatif (D-)</th>
-                            <th scope="col" class="px-4 py-3 text-right">Total (D+ + D-)</th>
-                            <th scope="col" class="px-4 py-3 text-right">Nilai Preferensi (V)</th>
+                            <th scope="col" class="px-4 py-3 text-right">Jarak Ideal Positif (D<sup>+</sup>)</th>
+                            <th scope="col" class="px-4 py-3 text-right">Jarak Ideal Negatif (D<sup>&minus;</sup>)</th>
+                            <th scope="col" class="px-4 py-3 text-right">Total (D<sup>+</sup> + D<sup>&minus;</sup>)</th>
+                            <th scope="col" class="px-4 py-3 text-right">Nilai Preferensi (V<sub>i</sub>)</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-[#E5ECE9] bg-white">
@@ -275,8 +290,8 @@
                                 Berdasarkan evaluasi {{ count($barisKos) }} alternatif kos dengan {{ count($kriteriaList) }} kriteria aktif,
                                 <strong class="text-[#172B29]">{{ $terbaik['nama'] }}</strong> menempati peringkat tertinggi dengan nilai preferensi
                                 <strong class="text-[#087A4D] tabular-nums">V = {{ number_format((float) $terbaik['preferensi'], 4, ',', '.') }}</strong>
-                                (D+ = <span class="tabular-nums">{{ number_format((float) $terbaik['d_plus'], 4, ',', '.') }}</span>,
-                                D- = <span class="tabular-nums">{{ number_format((float) $terbaik['d_minus'], 4, ',', '.') }}</span>)
+                                (D<sup>+</sup> = <span class="tabular-nums">{{ number_format((float) $terbaik['d_plus'], 4, ',', '.') }}</span>,
+                                D<sup>&minus;</sup> = <span class="tabular-nums">{{ number_format((float) $terbaik['d_minus'], 4, ',', '.') }}</span>)
                                 @if ($kedua !== null)
                                     mengungguli <strong class="text-[#172B29]">{{ $kedua['nama'] }}</strong>
                                     (V = <span class="tabular-nums">{{ number_format((float) $kedua['preferensi'], 4, ',', '.') }}</span>).

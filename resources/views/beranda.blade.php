@@ -25,14 +25,14 @@
             ],
             [
                 'nomor' => '04',
-                'judul' => 'Solusi Ideal A+ & A-',
-                'deskripsi' => 'Menentukan solusi ideal positif (A+) dan negatif (A-) sesuai orientasi Benefit atau Cost, lalu menghitung jarak D+ dan D- tiap alternatif.',
+                'judul' => 'Solusi Ideal A⁺ & A⁻',
+                'deskripsi' => 'Menentukan solusi ideal positif (A⁺) dan negatif (A⁻) sesuai orientasi Benefit atau Cost, lalu menghitung jarak D⁺ dan D⁻ tiap alternatif.',
                 'ikon' => 'M3 3v18h18M7 15l4-4 3 3 5-6',
             ],
             [
                 'nomor' => '05',
                 'judul' => 'Preferensi & Peringkat',
-                'deskripsi' => 'Menghitung skor relatif V = D- / (D+ + D-) untuk memeringkat kos terbaik secara objektif disertai transparansi 6 tahap matriks TOPSIS.',
+                'deskripsi' => 'Menghitung skor relatif Vᵢ = Dᵢ⁻ / (Dᵢ⁺ + Dᵢ⁻) untuk memeringkat kos terbaik secara objektif disertai transparansi 6 tahap matriks TOPSIS.',
                 'ikon' => 'M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 0 0 1.946-.806 3.42 3.42 0 0 1 4.438 0 3.42 3.42 0 0 0 1.946.806 3.42 3.42 0 0 1 3.138 3.138 3.42 3.42 0 0 0 .806 1.946 3.42 3.42 0 0 1 0 4.438 3.42 3.42 0 0 0-.806 1.946 3.42 3.42 0 0 1-3.138 3.138 3.42 3.42 0 0 0-1.946.806 3.42 3.42 0 0 1-4.438 0 3.42 3.42 0 0 0-1.946-.806 3.42 3.42 0 0 1-3.138-3.138 3.42 3.42 0 0 0-.806-1.946 3.42 3.42 0 0 1 0-4.438 3.42 3.42 0 0 0 .806-1.946 3.42 3.42 0 0 1 3.138-3.138Z',
             ],
         ];

@@ -11,8 +11,10 @@
             <h2 class="font-heading text-base font-semibold text-[#172B29] sm:text-lg">{{ $title }}</h2>
         </div>
 
-        @if ($formula)
-            <code class="rounded-lg bg-[#F3F6F5] px-3 py-1.5 text-xs font-medium text-[#172B29]">{{ $formula }}</code>
+        @if (isset($formulaSlot) || $formula)
+            <span class="inline-flex items-center rounded-lg border border-[#E5ECE9] bg-[#F3F6F5] px-3 py-1.5 font-sans text-xs font-medium tracking-normal text-[#172B29] tabular-nums">
+                {{ $formulaSlot ?? $formula }}
+            </span>
         @endif
     </div>
 

@@ -25,7 +25,7 @@
 
             <div class="flex flex-wrap gap-x-5 gap-y-2 border-t border-white/15 pt-5 text-xs text-white/80">
                 <span>Matriks Normalisasi Terbobot</span>
-                <span>Jarak Solusi Ideal (D+ dan D-)</span>
+                <span>Jarak Solusi Ideal (D<sup>+</sup> dan D<sup>&minus;</sup>)</span>
             </div>
         </div>
 

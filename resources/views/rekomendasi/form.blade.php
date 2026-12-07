@@ -231,7 +231,7 @@
             {{-- Bar Aksi Bawah --}}
             <div class="flex flex-col gap-4 rounded-2xl border border-[#E5ECE9] bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
                 <p class="text-xs leading-relaxed text-[#526461]">
-                    Algoritma TOPSIS akan mengurutkan alternatif kos yang lolos filter berdasarkan kedekatan relatif terhadap solusi ideal positif (A+) dan negatif (A-).
+                    Algoritma TOPSIS akan mengurutkan alternatif kos yang lolos filter berdasarkan kedekatan relatif terhadap solusi ideal positif (A<sup>+</sup>) dan negatif (A<sup>&minus;</sup>).
                 </p>
                 <button
                     type="submit"

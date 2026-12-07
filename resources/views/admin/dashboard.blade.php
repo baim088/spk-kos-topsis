@@ -102,7 +102,7 @@
                     </div>
 
                     <p class="rounded-xl border border-[#E5ECE9] bg-[#F3F6F5] p-3.5 text-xs leading-relaxed text-[#526461]">
-                        Data tidak lengkap otomatis dikecualikan dari proses normalisasi dan perangkingan matriks TOPSIS untuk menjaga akurasi solusi ideal positif (A+) dan negatif (A-).
+                        Data tidak lengkap otomatis dikecualikan dari proses normalisasi dan perangkingan matriks TOPSIS untuk menjaga akurasi solusi ideal positif (A<sup>+</sup>) dan negatif (A<sup>&minus;</sup>).
                     </p>
                 </section>
 
