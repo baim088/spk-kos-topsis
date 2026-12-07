@@ -6,6 +6,7 @@ use App\Enums\JenisKos;
 use App\Models\Kos;
 use App\Models\Kriteria;
 use App\Models\NilaiKos;
+use App\Models\User;
 use Database\Seeders\KriteriaSeeder;
 use Database\Seeders\PengaturanSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -134,6 +135,41 @@ class RekomendasiTest extends TestCase
         $this->get('/rekomendasi/detail')
             ->assertOk()
             ->assertSee('Sesi detail perhitungan tidak tersedia');
+    }
+
+    public function test_admin_can_calculate_topsis_inside_admin_panel(): void
+    {
+        $admin = User::factory()->create();
+        $this->seed([PengaturanSeeder::class, KriteriaSeeder::class]);
+        $kriteriaMap = Kriteria::query()->pluck('id', 'kunci_sistem');
+
+        $kos1 = Kos::factory()->create(['nama' => 'Kos Admin Satu', 'jenis_kelamin' => JenisKos::Campur, 'aktif' => true]);
+        $this->isiSemuaNilai($kos1, $kriteriaMap, 900000, 0.4, 12, 5, 1, 3);
+
+        $kos2 = Kos::factory()->create(['nama' => 'Kos Admin Dua', 'jenis_kelamin' => JenisKos::Campur, 'aktif' => true]);
+        $this->isiSemuaNilai($kos2, $kriteriaMap, 1800000, 3.0, 10, 3, 0, 1);
+
+        $this->actingAs($admin)
+            ->get('/admin/rekomendasi')
+            ->assertOk()
+            ->assertSee('Hitung Rekomendasi Kos (Admin)');
+
+        $this->actingAs($admin)
+            ->post('/admin/rekomendasi', ['jenis' => 'campur'])
+            ->assertRedirect('/admin/rekomendasi/hasil');
+
+        $this->actingAs($admin)
+            ->get('/admin/rekomendasi/hasil')
+            ->assertOk()
+            ->assertSee('Kos Admin Satu')
+            ->assertSee('Edit Data Kos')
+            ->assertSee('/admin/rekomendasi/detail');
+
+        $this->actingAs($admin)
+            ->get('/admin/rekomendasi/detail')
+            ->assertOk()
+            ->assertSee('Tahap 1: Matriks Keputusan (X)')
+            ->assertSee('Kos Admin Satu');
     }
 
     /**

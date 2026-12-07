@@ -73,4 +73,61 @@ class AuthTest extends TestCase
         $response->assertSessionHasErrors('email');
         $this->assertGuest();
     }
+
+    public function test_authenticated_admin_cannot_access_public_routes_and_stays_in_admin(): void
+    {
+        $admin = User::factory()->create();
+
+        $this->actingAs($admin)->get('/')->assertRedirect('/admin');
+        $this->actingAs($admin)->get('/rekomendasi')->assertRedirect('/admin');
+        $this->actingAs($admin)->get('/rekomendasi/hasil')->assertRedirect('/admin');
+        $this->actingAs($admin)->get('/rekomendasi/detail')->assertRedirect('/admin');
+
+        $this->actingAs($admin)
+            ->get('/admin')
+            ->assertOk()
+            ->assertSee('Edit Profil')
+            ->assertSee('Edit Password')
+            ->assertSee('/admin/rekomendasi')
+            ->assertSee('Sebaran Kategori Kos');
+    }
+
+    public function test_admin_can_update_profile_and_password_with_current_password_check(): void
+    {
+        $admin = User::factory()->create([
+            'name' => 'Admin Lama',
+            'email' => 'lama@spkkos.test',
+            'password' => Hash::make('rahasia123'),
+        ]);
+
+        $this->actingAs($admin)
+            ->put('/admin/profil', [
+                'name' => 'Admin Baru',
+                'email' => 'baru@spkkos.test',
+            ])
+            ->assertRedirect('/admin/profil');
+
+        $this->assertSame('Admin Baru', $admin->fresh()->name);
+        $this->assertSame('baru@spkkos.test', $admin->fresh()->email);
+
+        $this->actingAs($admin)
+            ->from('/admin/password')
+            ->put('/admin/password', [
+                'current_password' => 'salah123',
+                'password' => 'passwordbaru123',
+                'password_confirmation' => 'passwordbaru123',
+            ])
+            ->assertRedirect('/admin/password')
+            ->assertSessionHasErrors('current_password');
+
+        $this->actingAs($admin)
+            ->put('/admin/password', [
+                'current_password' => 'rahasia123',
+                'password' => 'passwordbaru123',
+                'password_confirmation' => 'passwordbaru123',
+            ])
+            ->assertRedirect('/admin/password');
+
+        $this->assertTrue(Hash::check('passwordbaru123', $admin->fresh()->password));
+    }
 }
