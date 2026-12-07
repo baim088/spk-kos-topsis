@@ -16,7 +16,7 @@
 
             <div class="flex flex-wrap items-center gap-3">
                 <a
-                    href="{{ route('rekomendasi.form') }}"
+                    href="{{ route('admin.rekomendasi.form') }}"
                     class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#087A4D] px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#06643F]"
                 >
                     Hitung Rekomendasi
@@ -80,8 +80,8 @@
 
         {{-- Grid Konten Utama --}}
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-            {{-- Kolom Kiri: Kelengkapan Data & Tabel Kriteria Aktif --}}
-            <div class="space-y-6 lg:col-span-7">
+            {{-- Kolom Kiri: Kelengkapan Data, Kriteria Aktif, & Sebaran Kategori Kos --}}
+            <div class="space-y-6 lg:sticky lg:top-20 lg:col-span-7">
                 <section class="rounded-2xl border border-[#E5ECE9] bg-white p-6 space-y-4">
                     <div class="flex items-center justify-between gap-2">
                         <div>
@@ -161,6 +161,30 @@
                             </div>
                         </div>
                     @endif
+                </section>
+
+                <section class="rounded-2xl border border-[#E5ECE9] bg-white p-6 space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h2 class="font-heading text-base font-semibold text-[#172B29]">Sebaran Kategori Kos</h2>
+                            <p class="mt-0.5 text-xs text-[#526461]">Distribusi alternatif berdasarkan kategori penghuni.</p>
+                        </div>
+                        <a href="{{ route('admin.kos.index') }}" class="text-xs font-semibold text-[#087A4D] hover:underline">
+                            Kelola Data Kos
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                        @foreach ($sebaranJenis as $itemJenis)
+                            <a
+                                href="{{ route('admin.kos.index', ['jenis_kelamin' => $itemJenis['jenis']->value]) }}"
+                                class="rounded-xl border border-[#E5ECE9] bg-[#F3F6F5] p-3.5 transition-colors duration-150 hover:border-[#087A4D] hover:bg-[#E8F6EF]/40"
+                            >
+                                <p class="text-xs font-medium text-[#526461]">Kos {{ $itemJenis['jenis']->label() }}</p>
+                                <p class="mt-1 text-2xl font-bold text-[#172B29] tabular-nums">{{ $itemJenis['jumlah'] }}</p>
+                            </a>
+                        @endforeach
+                    </div>
                 </section>
             </div>
 

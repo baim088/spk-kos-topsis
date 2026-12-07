@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\JenisKos;
 use App\Enums\TipeKriteria;
 use App\Http\Controllers\Controller;
 use App\Models\Kos;
@@ -34,6 +35,14 @@ class DashboardController extends Controller
         $dataTidakLengkap = $totalKos - $dataLengkap;
         $persentaseLengkap = $totalKos > 0 ? round(($dataLengkap / $totalKos) * 100, 1) : 0.0;
 
+        $sebaranJenis = [];
+        foreach (JenisKos::cases() as $jenis) {
+            $sebaranJenis[] = [
+                'jenis' => $jenis,
+                'jumlah' => $semuaKos->where('jenis_kelamin', $jenis)->count(),
+            ];
+        }
+
         $kriteriaHarga = $kriteriaAktif->firstWhere('kunci_sistem', Kriteria::KUNCI_HARGA);
         $kriteriaJarak = $kriteriaAktif->firstWhere('kunci_sistem', Kriteria::KUNCI_JARAK);
 
@@ -49,6 +58,7 @@ class DashboardController extends Controller
             'jumlahCost' => $jumlahCost,
             'totalBobotAktif' => $totalBobotAktif,
             'bobotValid' => $bobotValid,
+            'sebaranJenis' => $sebaranJenis,
             'kosTerbaru' => $semuaKos->take(5),
             'kriteriaHarga' => $kriteriaHarga,
             'kriteriaJarak' => $kriteriaJarak,
