@@ -63,7 +63,7 @@
                             href="{{ route('admin.dashboard') }}"
                             class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#74827F] bg-white px-4 text-sm font-semibold text-[#172B29] hover:bg-[#F3F6F5]"
                         >
-                            Kembali ke Dashboard
+                            Batal
                         </a>
                         <button
                             type="submit"
