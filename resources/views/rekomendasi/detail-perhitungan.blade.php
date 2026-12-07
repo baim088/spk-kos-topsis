@@ -8,26 +8,26 @@
             <span class="font-medium text-[#172B29]">Detail Perhitungan TOPSIS</span>
         </nav>
 
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-            <div>
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div class="max-w-2xl">
                 <h1 class="font-heading text-2xl font-bold text-[#172B29] sm:text-3xl">Detail Perhitungan TOPSIS</h1>
                 <p class="mt-1.5 text-sm text-[#526461]">
                     Transparansi enam tahap perhitungan matematis dari matriks keputusan awal hingga nilai preferensi akhir.
                 </p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3">
+            <div class="flex shrink-0 flex-wrap items-center gap-3">
                 @if ($hasil !== null)
                     <a
                         href="{{ route('rekomendasi.hasil') }}"
-                        class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#74827F] bg-white px-4 text-sm font-semibold text-[#172B29] hover:bg-[#F3F6F5]"
+                        class="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-lg border border-[#74827F] bg-white px-4 text-sm font-semibold text-[#172B29] transition-colors duration-150 hover:bg-[#F3F6F5]"
                     >
                         Kembali ke Hasil Rekomendasi
                     </a>
                 @endif
                 <a
                     href="{{ route('rekomendasi.form') }}"
-                    class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#087A4D] px-4 text-sm font-semibold text-white hover:bg-[#06643F]"
+                    class="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-lg bg-[#087A4D] px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#06643F]"
                 >
                     Ubah Bobot Preferensi
                 </a>
