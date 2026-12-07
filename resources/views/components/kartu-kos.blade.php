@@ -1,4 +1,4 @@
-@props(['item', 'kriteria' => [], 'keputusan' => []])
+@props(['item', 'kriteria' => [], 'keputusan' => [], 'detailUrl' => null, 'detailLabel' => 'Lihat Detail Kos'])
 
 @php
     $peringkat = (int) $item['peringkat'];
@@ -105,10 +105,10 @@
             </div>
 
             <a
-                href="{{ route('kos.show', $item['slug'] ?? $item['id']) }}"
+                href="{{ $detailUrl ?? route('kos.show', $item['slug'] ?? $item['id']) }}"
                 class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#087A4D] px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#06643F]"
             >
-                Lihat Detail Kos
+                {{ $detailLabel }}
             </a>
         </div>
     </div>

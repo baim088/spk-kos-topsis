@@ -9,12 +9,14 @@ use App\Models\Kriteria;
 use App\Models\Pengaturan;
 use App\Services\TopsisService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class RekomendasiController extends Controller
 {
-    public function form(): View
+    public function form(Request $request): View
     {
+        $konteks = $this->konteks($request);
         $kriteriaAktif = Kriteria::query()->aktif()->terurut()->get();
         $kampus = Pengaturan::koordinatKampus();
         $totalBobotDefault = (float) $kriteriaAktif->sum('bobot');
@@ -23,9 +25,9 @@ class RekomendasiController extends Controller
             && $totalBobotDefault > 0.0
             && $kampus !== null;
 
-        $sesiInput = session('rekomendasi.input', []);
+        $sesiInput = $request->session()->get($konteks['sessionInputKey'], []);
 
-        return view('rekomendasi.form', [
+        return view("{$konteks['viewPrefix']}.form", [
             'kriteriaAktif' => $kriteriaAktif,
             'jenisOptions' => JenisKos::cases(),
             'kampus' => $kampus,
@@ -34,11 +36,14 @@ class RekomendasiController extends Controller
             'sesiInput' => is_array($sesiInput) ? $sesiInput : [],
             'jumlahKosAktif' => Kos::query()->aktif()->count(),
             'jumlahKosLengkap' => Kos::query()->aktif()->where('data_lengkap', true)->count(),
+            'routePrefix' => $konteks['routePrefix'],
+            'isAdmin' => $konteks['isAdmin'],
         ]);
     }
 
     public function hitung(RekomendasiRequest $request, TopsisService $topsisService): RedirectResponse
     {
+        $konteks = $this->konteks($request);
         $validated = $request->validated();
 
         $filter = [
@@ -56,7 +61,7 @@ class RekomendasiController extends Controller
             }
         }
 
-        $request->session()->put('rekomendasi.input', [
+        $request->session()->put($konteks['sessionInputKey'], [
             'jenis' => $filter['jenis'],
             'harga_maksimum' => $filter['harga_maksimum'],
             'jarak_maksimum' => $filter['jarak_maksimum'],
@@ -67,32 +72,60 @@ class RekomendasiController extends Controller
 
         if (in_array($hasil['status'], ['konfigurasi_invalid', 'bobot_invalid'], true)) {
             return redirect()
-                ->route('rekomendasi.form')
+                ->route("{$konteks['routePrefix']}.form")
                 ->withInput()
                 ->with('error', $hasil['pesan']);
         }
 
-        $request->session()->put('rekomendasi.terakhir', $hasil);
+        $request->session()->put($konteks['sessionHasilKey'], $hasil);
 
-        return redirect()->route('rekomendasi.hasil');
+        return redirect()->route("{$konteks['routePrefix']}.hasil");
     }
 
-    public function hasil(): View
+    public function hasil(Request $request): View
     {
-        $hasil = session('rekomendasi.terakhir');
+        $konteks = $this->konteks($request);
+        $hasil = $request->session()->get($konteks['sessionHasilKey']);
 
-        return view('rekomendasi.hasil', [
+        return view("{$konteks['viewPrefix']}.hasil", [
             'hasil' => is_array($hasil) ? $hasil : null,
             'kampus' => Pengaturan::koordinatKampus(),
+            'routePrefix' => $konteks['routePrefix'],
+            'isAdmin' => $konteks['isAdmin'],
         ]);
     }
 
-    public function detail(): View
+    public function detail(Request $request): View
     {
-        $hasil = session('rekomendasi.terakhir');
+        $konteks = $this->konteks($request);
+        $hasil = $request->session()->get($konteks['sessionHasilKey']);
 
-        return view('rekomendasi.detail-perhitungan', [
+        return view("{$konteks['viewPrefix']}.detail-perhitungan", [
             'hasil' => is_array($hasil) && ($hasil['status'] ?? null) === 'sukses' ? $hasil : null,
+            'routePrefix' => $konteks['routePrefix'],
+            'isAdmin' => $konteks['isAdmin'],
         ]);
+    }
+
+    /**
+     * @return array{
+     *     isAdmin: bool,
+     *     routePrefix: string,
+     *     viewPrefix: string,
+     *     sessionInputKey: string,
+     *     sessionHasilKey: string
+     * }
+     */
+    private function konteks(Request $request): array
+    {
+        $isAdmin = $request->routeIs('admin.*');
+
+        return [
+            'isAdmin' => $isAdmin,
+            'routePrefix' => $isAdmin ? 'admin.rekomendasi' : 'rekomendasi',
+            'viewPrefix' => $isAdmin ? 'admin.rekomendasi' : 'rekomendasi',
+            'sessionInputKey' => $isAdmin ? 'admin_rekomendasi.input' : 'rekomendasi.input',
+            'sessionHasilKey' => $isAdmin ? 'admin_rekomendasi.terakhir' : 'rekomendasi.terakhir',
+        ];
     }
 }
