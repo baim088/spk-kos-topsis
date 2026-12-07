@@ -27,6 +27,8 @@
         font-family: var(--font-sans);
         color: var(--color-ink);
         background-color: var(--color-canvas);
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
     }
 
     h1, h2, h3, h4, .font-heading {
@@ -61,6 +63,29 @@
 
 .tabular-nums {
     font-variant-numeric: tabular-nums;
+}
+
+.flow-card-detail {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.25s ease, opacity 0.25s ease;
+}
+
+[data-flow-card]:hover .flow-card-detail,
+[data-flow-card]:focus-within .flow-card-detail,
+[data-flow-card][data-flow-open='true'] .flow-card-detail {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+[data-flow-card][data-flow-open='true'] {
+    border-color: #087A4D;
+    background-color: #FFFFFF;
+}
+
+.flow-card-detail > div {
+    overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {

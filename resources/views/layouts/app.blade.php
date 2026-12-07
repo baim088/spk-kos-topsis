@@ -12,13 +12,26 @@
         Langsung ke konten utama
     </a>
 
+    @php
+        $isHome = request()->routeIs('home');
+        $anchorPrefix = $isHome ? '' : route('home');
+        $navItems = [
+            ['label' => 'Beranda', 'href' => $anchorPrefix.'#beranda', 'active' => $isHome],
+            ['label' => 'Cara Kerja', 'href' => $anchorPrefix.'#cara-kerja', 'active' => false],
+            ['label' => 'Alur Sistem', 'href' => $anchorPrefix.'#alur-kerja', 'active' => false],
+            ['label' => 'Kriteria', 'href' => $anchorPrefix.'#kriteria-penilaian', 'active' => false],
+            ['label' => 'Peringkat', 'href' => $anchorPrefix.'#peringkat-teratas', 'active' => false],
+        ];
+    @endphp
+
     <header
         data-sticky-navbar
+        data-transparent-navbar="{{ $transparentNavbar ? 'true' : 'false' }}"
         data-scrolled="false"
-        class="sticky top-0 z-30 border-b border-[#00534C] bg-[#003F3B] text-white transition-[background-color,box-shadow,backdrop-filter] duration-150"
+        class="{{ $transparentNavbar ? 'fixed inset-x-0 top-0 border-b border-transparent bg-transparent' : 'sticky top-0 border-b border-[#00534C] bg-[#003F3B]' }} z-30 text-white transition-all duration-300"
     >
         <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-            <a href="{{ route('home') }}" class="flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-[#34C985]">
+            <a href="{{ $anchorPrefix }}#beranda" class="flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-[#34C985]">
                 <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#087A4D] text-white">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" />
@@ -26,50 +39,42 @@
                 </span>
                 <div>
                     <span class="block font-heading text-base font-bold leading-tight text-white">SPK Kos</span>
-                    <span class="block text-[11px] font-medium text-white/80">Metode TOPSIS</span>
+                    <span class="block text-[11px] font-medium text-white/85">Metode TOPSIS</span>
                 </div>
             </a>
 
-            <nav class="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
-                <a
-                    href="{{ route('home') }}"
-                    class="inline-flex min-h-[44px] items-center rounded-lg px-3.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#34C985] {{ request()->routeIs('home') ? 'bg-[#00534C] text-white font-semibold' : 'text-white/85 hover:bg-[#00534C]/70 hover:text-white' }}"
-                >
-                    Beranda
-                </a>
-                <a
-                    href="{{ route('rekomendasi.form') }}"
-                    class="inline-flex min-h-[44px] items-center rounded-lg px-3.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#34C985] {{ request()->routeIs('rekomendasi.*') ? 'bg-[#00534C] text-white font-semibold' : 'text-white/85 hover:bg-[#00534C]/70 hover:text-white' }}"
-                >
-                    Cari Rekomendasi
-                </a>
-                <a
-                    href="{{ route('home') }}#kriteria-penilaian"
-                    class="inline-flex min-h-[44px] items-center rounded-lg px-3.5 text-sm font-medium text-white/85 transition-colors duration-150 hover:bg-[#00534C]/70 hover:text-white focus-visible:outline-2 focus-visible:outline-[#34C985]"
-                >
-                    Kriteria Penilaian
-                </a>
+            <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigasi utama">
+                @foreach ($navItems as $nav)
+                    <a
+                        href="{{ $nav['href'] }}"
+                        class="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-lg px-3 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#34C985] xl:px-3.5 xl:text-sm {{ $nav['active'] ? 'bg-[#00534C]/80 text-white font-semibold' : 'text-white/90 hover:bg-[#00534C]/70 hover:text-white' }}"
+                    >
+                        {{ $nav['label'] }}
+                    </a>
+                @endforeach
             </nav>
 
-            <div class="hidden items-center gap-2.5 md:flex">
+            <div class="hidden shrink-0 items-center gap-2.5 lg:flex">
                 @auth
                     <a
                         href="{{ route('admin.dashboard') }}"
-                        class="inline-flex min-h-[44px] items-center rounded-lg border border-white/25 bg-[#00534C] px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#00534C]/80 focus-visible:outline-2 focus-visible:outline-[#34C985]"
+                        data-nav-surface
+                        class="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-lg border px-3.5 text-xs font-medium text-white transition-colors duration-150 hover:bg-[#00534C]/80 focus-visible:outline-2 focus-visible:outline-[#34C985] xl:px-4 xl:text-sm {{ $transparentNavbar ? 'border-white/30 bg-[#003F3B]/55' : 'border-white/25 bg-[#00534C]' }}"
                     >
                         Dashboard Admin
                     </a>
                 @else
                     <a
                         href="{{ route('login') }}"
-                        class="inline-flex min-h-[44px] items-center rounded-lg border border-white/25 bg-[#00534C] px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#00534C]/80 focus-visible:outline-2 focus-visible:outline-[#34C985]"
+                        data-nav-surface
+                        class="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-lg border px-3.5 text-xs font-medium text-white transition-colors duration-150 hover:bg-[#00534C]/80 focus-visible:outline-2 focus-visible:outline-[#34C985] xl:px-4 xl:text-sm {{ $transparentNavbar ? 'border-white/30 bg-[#003F3B]/55' : 'border-white/25 bg-[#00534C]' }}"
                     >
                         Masuk Admin
                     </a>
                 @endauth
                 <a
                     href="{{ route('rekomendasi.form') }}"
-                    class="inline-flex min-h-[44px] items-center rounded-lg bg-[#087A4D] px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#06643F] focus-visible:outline-2 focus-visible:outline-[#34C985]"
+                    class="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-lg bg-[#087A4D] px-3.5 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#06643F] focus-visible:outline-2 focus-visible:outline-[#34C985] xl:px-4 xl:text-sm"
                 >
                     Cari Kos Sekarang
                 </a>
@@ -78,9 +83,10 @@
             <button
                 type="button"
                 data-drawer-open="public-mobile-drawer"
+                data-nav-surface
                 aria-expanded="false"
                 aria-controls="public-mobile-drawer"
-                class="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/25 bg-[#00534C] px-3 text-sm font-medium text-white hover:bg-[#00534C]/80 focus-visible:outline-2 focus-visible:outline-[#34C985] md:hidden"
+                class="inline-flex min-h-[44px] items-center gap-2 rounded-lg border px-3 text-sm font-medium text-white hover:bg-[#00534C]/80 focus-visible:outline-2 focus-visible:outline-[#34C985] lg:hidden {{ $transparentNavbar ? 'border-white/30 bg-[#003F3B]/55' : 'border-white/25 bg-[#00534C]' }}"
             >
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -91,7 +97,7 @@
     </header>
 
     {{-- Drawer Mobile Publik --}}
-    <div id="public-mobile-drawer" class="fixed inset-0 z-50 hidden md:hidden" role="dialog" aria-modal="true" aria-label="Menu navigasi publik">
+    <div id="public-mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden" role="dialog" aria-modal="true" aria-label="Menu navigasi publik">
         <div data-drawer-backdrop class="fixed inset-0 bg-[#172B29]/55"></div>
         <div class="relative z-10 ml-auto flex h-full w-72 max-w-[85vw] flex-col bg-[#003F3B] p-4 text-white shadow-xl">
             <div class="flex items-center justify-between border-b border-[#00534C] pb-3">
@@ -108,15 +114,18 @@
                 </button>
             </div>
             <nav class="mt-4 flex flex-col gap-1" aria-label="Navigasi seluler">
-                <a href="{{ route('home') }}" class="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-[#34C985] {{ request()->routeIs('home') ? 'border-l-4 border-[#34C985] bg-[#00534C] text-white font-semibold' : 'text-white/85 hover:bg-[#00534C]/70 hover:text-white' }}">
-                    Beranda
+                @foreach ($navItems as $nav)
+                    <a href="{{ $nav['href'] }}" class="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-[#34C985] {{ $nav['active'] ? 'border-l-4 border-[#34C985] bg-[#00534C] text-white font-semibold' : 'text-white/85 hover:bg-[#00534C]/70 hover:text-white' }}">
+                        {{ $nav['label'] }}
+                    </a>
+                @endforeach
+
+                <div class="my-2 border-t border-[#00534C]"></div>
+
+                <a href="{{ route('rekomendasi.form') }}" class="flex min-h-[44px] items-center justify-center rounded-lg bg-[#087A4D] px-3 text-sm font-semibold text-white hover:bg-[#06643F] focus-visible:outline-2 focus-visible:outline-[#34C985]">
+                    Cari Kos Sekarang
                 </a>
-                <a href="{{ route('rekomendasi.form') }}" class="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-[#34C985] {{ request()->routeIs('rekomendasi.*') ? 'border-l-4 border-[#34C985] bg-[#00534C] text-white font-semibold' : 'text-white/85 hover:bg-[#00534C]/70 hover:text-white' }}">
-                    Cari Rekomendasi
-                </a>
-                <a href="{{ route('home') }}#kriteria-penilaian" class="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-white/85 hover:bg-[#00534C]/70 hover:text-white focus-visible:outline-2 focus-visible:outline-[#34C985]">
-                    Kriteria Penilaian
-                </a>
+
                 @auth
                     <a href="{{ route('admin.dashboard') }}" class="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-white/85 hover:bg-[#00534C]/70 hover:text-white focus-visible:outline-2 focus-visible:outline-[#34C985]">
                         Dashboard Admin
@@ -131,14 +140,23 @@
     </div>
 
     <main id="public-main" class="flex-1">
-        <div class="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:pt-6 lg:pb-10">
+        @if ($fullBleed)
             @if (session('error'))
-                <div class="mb-6">
+                <div class="mx-auto max-w-[1200px] px-4 pt-20 sm:px-6 lg:px-8">
                     <x-alert type="danger" :message="session('error')" />
                 </div>
             @endif
             {{ $slot }}
-        </div>
+        @else
+            <div class="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:pt-6 lg:pb-10">
+                @if (session('error'))
+                    <div class="mb-6">
+                        <x-alert type="danger" :message="session('error')" />
+                    </div>
+                @endif
+                {{ $slot }}
+            </div>
+        @endif
     </main>
 
     <footer class="border-t border-[#00534C] bg-[#003F3B] text-white">

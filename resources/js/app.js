@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     initStickyNavbar();
+    initInteractiveFlowCards();
     initPasswordToggles();
     initDrawers();
     initConfirmDialogs();
@@ -15,17 +16,71 @@ function initStickyNavbar() {
         return;
     }
 
+    const isTransparentHero = header.getAttribute('data-transparent-navbar') === 'true';
+    const transparentTargets = header.querySelectorAll('[data-nav-surface]');
+
     const syncScrollState = () => {
-        const isScrolled = window.scrollY > 8;
-        header.classList.toggle('bg-[#003F3B]', !isScrolled);
-        header.classList.toggle('bg-[#003F3B]/85', isScrolled);
-        header.classList.toggle('backdrop-blur-md', isScrolled);
-        header.classList.toggle('shadow-sm', isScrolled);
+        const threshold = isTransparentHero ? 40 : 8;
+        const isScrolled = window.scrollY > threshold;
+
+        if (isTransparentHero) {
+            header.classList.toggle('bg-transparent', !isScrolled);
+            header.classList.toggle('border-transparent', !isScrolled);
+            header.classList.toggle('bg-[#003F3B]/95', isScrolled);
+            header.classList.toggle('border-[#00534C]', isScrolled);
+            header.classList.toggle('backdrop-blur-md', isScrolled);
+            header.classList.toggle('shadow-md', isScrolled);
+
+            transparentTargets.forEach((el) => {
+                el.classList.toggle('bg-[#003F3B]/55', !isScrolled);
+                el.classList.toggle('border-white/30', !isScrolled);
+                el.classList.toggle('bg-[#00534C]', isScrolled);
+                el.classList.toggle('border-white/25', isScrolled);
+            });
+        } else {
+            header.classList.toggle('bg-[#003F3B]', !isScrolled);
+            header.classList.toggle('bg-[#003F3B]/85', isScrolled);
+            header.classList.toggle('backdrop-blur-md', isScrolled);
+            header.classList.toggle('shadow-sm', isScrolled);
+        }
+
         header.setAttribute('data-scrolled', isScrolled ? 'true' : 'false');
     };
 
     syncScrollState();
     window.addEventListener('scroll', syncScrollState, { passive: true });
+}
+
+function initInteractiveFlowCards() {
+    const cards = Array.from(document.querySelectorAll('[data-flow-card]'));
+    if (cards.length === 0) {
+        return;
+    }
+
+    const setCardOpen = (card, open) => {
+        card.setAttribute('data-flow-open', open ? 'true' : 'false');
+        const trigger = card.querySelector('[data-flow-trigger]');
+        if (trigger) {
+            trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+    };
+
+    cards.forEach((card) => {
+        const trigger = card.querySelector('[data-flow-trigger]');
+        if (!trigger) {
+            return;
+        }
+
+        trigger.addEventListener('click', () => {
+            const currentlyOpen = card.getAttribute('data-flow-open') === 'true';
+            cards.forEach((other) => {
+                if (other !== card) {
+                    setCardOpen(other, false);
+                }
+            });
+            setCardOpen(card, !currentlyOpen);
+        });
+    });
 }
 
 function initPasswordToggles() {
@@ -64,11 +119,11 @@ function initDrawers() {
         const backdrop = drawer.querySelector('[data-drawer-backdrop]');
         let previousFocus = null;
 
-        const close = () => {
+        const close = (restoreFocus = true) => {
             drawer.classList.add('hidden');
             openBtn.setAttribute('aria-expanded', 'false');
             document.body.classList.remove('overflow-hidden');
-            if (previousFocus && typeof previousFocus.focus === 'function') {
+            if (restoreFocus && previousFocus && typeof previousFocus.focus === 'function') {
                 previousFocus.focus();
             }
         };
@@ -85,14 +140,17 @@ function initDrawers() {
         };
 
         openBtn.addEventListener('click', open);
-        closeButtons.forEach((btn) => btn.addEventListener('click', close));
+        closeButtons.forEach((btn) => btn.addEventListener('click', () => close(true)));
+        drawer.querySelectorAll('a[href*="#"]').forEach((anchor) => {
+            anchor.addEventListener('click', () => close(false));
+        });
         if (backdrop) {
-            backdrop.addEventListener('click', close);
+            backdrop.addEventListener('click', () => close(true));
         }
 
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape' && !drawer.classList.contains('hidden')) {
-                close();
+                close(true);
             }
         });
     });

@@ -11,7 +11,11 @@ class AppLayout extends Component
     /**
      * Create a new component instance.
      */
-    public function __construct(public ?string $title = null) {}
+    public function __construct(
+        public ?string $title = null,
+        public bool $transparentNavbar = false,
+        public bool $fullBleed = false,
+    ) {}
 
     /**
      * Get the view / contents that represent the component.
