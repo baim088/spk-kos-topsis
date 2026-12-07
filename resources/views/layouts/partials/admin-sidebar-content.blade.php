@@ -83,8 +83,8 @@
                     class="flex min-h-[44px] items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#34C985] {{ request()->routeIs('admin.pengaturan.*') ? 'bg-[#00534C] text-white font-semibold border-l-4 border-[#34C985]' : 'text-white/85 hover:bg-[#00534C]/70 hover:text-white' }}"
                 >
                     <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
-                        <circle cx="12" cy="11" r="2" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
                     </svg>
                     <span>Pengaturan</span>
                 </a>
@@ -94,16 +94,6 @@
 </nav>
 
 <div class="border-t border-white/10 px-3 py-4 space-y-3">
-    <a
-        href="{{ route('home') }}"
-        class="flex min-h-[44px] items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-white/85 transition-colors duration-150 hover:bg-[#00534C]/70 hover:text-white focus-visible:outline-2 focus-visible:outline-[#34C985]"
-    >
-        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4M14 4h6m0 0v6m0-6L10 14" />
-        </svg>
-        <span>Lihat Situs Publik</span>
-    </a>
-
     @auth
         <div class="rounded-lg bg-[#00534C]/60 px-3 py-2.5">
             <p class="truncate text-sm font-medium text-white">{{ auth()->user()->name }}</p>
