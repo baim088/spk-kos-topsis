@@ -2,17 +2,14 @@
     <div class="grid w-full max-w-5xl overflow-hidden rounded-[22px] border border-[#E5ECE9] bg-white shadow-sm lg:grid-cols-12">
         {{-- Panel Kiri Identitas --}}
         <div class="flex flex-col justify-between bg-[#003F3B] p-8 text-white lg:col-span-6 lg:p-10">
-            <div class="flex items-center gap-3">
-                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#087A4D] text-white">
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" />
-                    </svg>
-                </span>
-                <div>
-                    <p class="font-heading text-base font-bold leading-tight">SPK Kos</p>
-                    <p class="text-[11px] uppercase tracking-wider text-white/75">Sistem Multikriteria TOPSIS</p>
-                </div>
-            </div>
+            <x-brand-logo
+                subtitle="Sistem Multikriteria TOPSIS"
+                boxClass="h-10 w-10 rounded-xl bg-[#087A4D] text-white"
+                iconClass="h-6 w-6"
+                titleClass="font-heading text-base font-bold leading-tight text-white"
+                subtitleClass="block text-[11px] uppercase tracking-wider text-white/75"
+                gapClass="gap-3"
+            />
 
             <div class="my-8 space-y-4">
                 <h2 class="font-heading text-2xl font-bold leading-snug lg:text-3xl">

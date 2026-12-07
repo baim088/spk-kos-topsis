@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title ?? 'SPK Pemilihan Tempat Kos Mahasiswa' }}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -31,16 +32,8 @@
         class="{{ $transparentNavbar ? 'fixed inset-x-0 top-0 border-b border-transparent bg-transparent' : 'sticky top-0 border-b border-[#00534C] bg-[#003F3B]' }} z-30 text-white transition-all duration-300"
     >
         <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-            <a href="{{ $anchorPrefix }}#beranda" class="flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-[#34C985]">
-                <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#087A4D] text-white">
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" />
-                    </svg>
-                </span>
-                <div>
-                    <span class="block font-heading text-base font-bold leading-tight text-white">SPK Kos</span>
-                    <span class="block text-[11px] font-medium text-white/85">Metode TOPSIS</span>
-                </div>
+            <a href="{{ $anchorPrefix }}#beranda" class="flex shrink-0 items-center rounded-lg focus-visible:outline-2 focus-visible:outline-[#34C985]">
+                <x-brand-logo subtitle="Metode TOPSIS" />
             </a>
 
             <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigasi utama">
@@ -163,14 +156,12 @@
         <div class="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 gap-8 md:grid-cols-12">
                 <div class="space-y-2.5 md:col-span-6">
-                    <div class="flex items-center gap-2.5">
-                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#087A4D] text-white">
-                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" />
-                            </svg>
-                        </span>
-                        <p class="font-heading text-base font-bold text-white">SPK Pemilihan Tempat Kos Mahasiswa</p>
-                    </div>
+                    <x-brand-logo
+                        title="SPK Pemilihan Tempat Kos Mahasiswa"
+                        boxClass="h-8 w-8 rounded-lg bg-[#087A4D] text-white"
+                        iconClass="h-5 w-5"
+                        titleClass="font-heading text-base font-bold text-white"
+                    />
                     <p class="max-w-md text-sm leading-relaxed text-white/85">
                         Sistem pendukung keputusan berbasis metode TOPSIS (Technique for Order of Preference by Similarity to Ideal Solution) untuk membantu mahasiswa membandingkan alternatif kos secara objektif dan transparan.
                     </p>

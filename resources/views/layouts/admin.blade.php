@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title ?? 'Admin - SPK Pemilihan Kos' }}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -58,13 +59,13 @@
                         <span>Menu</span>
                     </button>
 
-                    <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 font-heading text-base font-bold text-[#172B29] lg:hidden">
-                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#003F3B] text-white">
-                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" />
-                            </svg>
-                        </span>
-                        <span>SPK Kos Admin</span>
+                    <a href="{{ route('admin.dashboard') }}" class="flex items-center rounded-lg focus-visible:outline-2 focus-visible:outline-[#34C985] lg:hidden">
+                        <x-brand-logo
+                            title="SPK Kos Admin"
+                            boxClass="h-8 w-8 rounded-lg bg-[#003F3B] text-white"
+                            iconClass="h-5 w-5"
+                            titleClass="font-heading text-base font-bold text-[#172B29]"
+                        />
                     </a>
 
                     <span class="hidden text-xs font-semibold uppercase tracking-wider text-[#526461] lg:inline">

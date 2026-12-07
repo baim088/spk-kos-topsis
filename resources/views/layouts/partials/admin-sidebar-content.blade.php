@@ -1,16 +1,12 @@
 @props(['hideHeader' => false])
 
 @unless ($hideHeader)
-    <div class="flex items-center gap-3 border-b border-white/10 px-5 py-5">
-        <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#087A4D] text-white">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" />
-            </svg>
-        </span>
-        <div>
-            <p class="font-heading text-base font-bold leading-tight text-white">SPK Kos</p>
-            <p class="text-xs text-white/75">Panel Administrator</p>
-        </div>
+    <div class="border-b border-white/10 px-5 py-5">
+        <x-brand-logo
+            subtitle="Panel Administrator"
+            subtitleClass="block text-xs text-white/75"
+            gapClass="gap-3"
+        />
     </div>
 @endunless
 
