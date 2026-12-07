@@ -48,27 +48,30 @@
             </x-alert>
         @endif
 
-        {{-- Pencarian & Filter --}}
-        <section class="rounded-2xl border border-[#E5ECE9] bg-white p-4 sm:p-5">
-            <form method="GET" action="{{ route('admin.kos.index') }}" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-center">
-                <div class="min-w-0 sm:col-span-2 lg:col-span-5">
+        {{-- Filter & Tabel Daftar Data Kos (Konsep Container Seragam Data Kriteria) --}}
+        <section class="overflow-hidden rounded-2xl border border-[#E5ECE9] bg-white">
+            <div class="flex flex-col gap-3 border-b border-[#E5ECE9] p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+                <div>
+                    <h2 class="font-heading text-base font-semibold text-[#172B29]">Daftar Alternatif Data Kos</h2>
+                    <p class="text-xs text-[#526461]">Kelola data kos, jarak kampus Haversine, dan kelengkapan nilai kriteria TOPSIS.</p>
+                </div>
+
+                <form method="GET" action="{{ route('admin.kos.index') }}" class="flex flex-wrap items-center gap-2">
                     <label for="cari" class="sr-only">Cari nama atau alamat kos</label>
                     <input
                         id="cari"
                         name="cari"
                         type="search"
                         value="{{ $kataKunci }}"
-                        placeholder="Cari nama kos atau alamat..."
-                        class="block min-h-[44px] w-full rounded-lg border border-[#74827F] bg-white px-3.5 text-sm text-[#172B29] placeholder:text-[#526461]/70"
+                        placeholder="Cari nama atau alamat..."
+                        class="min-h-[40px] w-full rounded-lg border border-[#74827F] bg-white px-3 text-xs text-[#172B29] placeholder:text-[#526461]/70 sm:w-52"
                     >
-                </div>
 
-                <div class="min-w-0 lg:col-span-2">
                     <label for="jenis_kelamin" class="sr-only">Filter jenis kos</label>
                     <select
                         id="jenis_kelamin"
                         name="jenis_kelamin"
-                        class="block min-h-[44px] w-full rounded-lg border border-[#74827F] bg-white px-3 text-sm text-[#172B29]"
+                        class="min-h-[40px] rounded-lg border border-[#74827F] bg-white px-3 text-xs text-[#172B29]"
                     >
                         <option value="">Semua Jenis</option>
                         @foreach ($jenisOptions as $opsi)
@@ -77,71 +80,68 @@
                             </option>
                         @endforeach
                     </select>
-                </div>
 
-                <div class="min-w-0 lg:col-span-3">
                     <label for="kelengkapan" class="sr-only">Filter kelengkapan data</label>
                     <select
                         id="kelengkapan"
                         name="kelengkapan"
-                        class="block min-h-[44px] w-full rounded-lg border border-[#74827F] bg-white px-3 text-sm text-[#172B29]"
+                        class="min-h-[40px] rounded-lg border border-[#74827F] bg-white px-3 text-xs text-[#172B29]"
                     >
                         <option value="">Semua Kelengkapan</option>
                         <option value="lengkap" @selected($kelengkapanFilter === 'lengkap')>Data Lengkap</option>
                         <option value="tidak_lengkap" @selected($kelengkapanFilter === 'tidak_lengkap')>Tidak Lengkap</option>
                     </select>
-                </div>
 
-                <div class="flex min-w-0 gap-2 sm:col-span-2 lg:col-span-2">
                     <button
                         type="submit"
-                        class="inline-flex min-h-[44px] flex-1 items-center justify-center whitespace-nowrap rounded-lg bg-[#087A4D] px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#06643F]"
+                        class="inline-flex min-h-[40px] items-center rounded-lg bg-[#087A4D] px-3.5 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#06643F]"
                     >
-                        Cari
+                        Filter
                     </button>
+
                     @if ($kataKunci !== '' || $jenisFilter !== '' || $kelengkapanFilter !== '')
                         <a
                             href="{{ route('admin.kos.index') }}"
-                            class="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-lg border border-[#74827F] bg-white px-3 text-sm font-medium text-[#172B29] transition-colors duration-150 hover:bg-[#F3F6F5]"
+                            class="inline-flex min-h-[40px] items-center rounded-lg border border-[#E5ECE9] px-3 text-xs font-medium text-[#172B29] transition-colors duration-150 hover:bg-[#F3F6F5]"
                         >
                             Reset
                         </a>
                     @endif
-                </div>
-            </form>
-        </section>
+                </form>
+            </div>
 
-        @if ($daftarKos->isEmpty())
-            @if ($kataKunci !== '' || $jenisFilter !== '' || $kelengkapanFilter !== '')
-                <x-empty-state
-                    title="Tidak ada data kos yang cocok"
-                    description="Ubah kata kunci pencarian atau filter kelengkapan untuk melihat data kos lainnya."
-                    actionLabel="Reset Filter"
-                    :actionUrl="route('admin.kos.index')"
-                />
-            @else
-                <div class="rounded-2xl border border-[#E5ECE9] bg-white px-6 py-12 text-center">
-                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#E8F6EF] text-[#087A4D]">
-                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" />
-                        </svg>
-                    </div>
-                    <h2 class="mt-4 font-heading text-lg font-semibold text-[#172B29]">Belum ada data kos</h2>
-                    <p class="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-[#526461]">
-                        Sistem pendukung keputusan TOPSIS belum memiliki data alternatif kos untuk dianalisis. Tambahkan alternatif secara manual atau impor berkas CSV.
-                    </p>
-                    <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-                        <a href="{{ route('admin.kos.create') }}" class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#087A4D] px-5 text-sm font-semibold text-white hover:bg-[#06643F]">
-                            Tambah Kos
-                        </a>
-                        <a href="{{ route('admin.impor.create') }}" class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#74827F] bg-white px-5 text-sm font-semibold text-[#172B29] hover:bg-[#F3F6F5]">
-                            Impor CSV
-                        </a>
-                    </div>
+            @if ($daftarKos->isEmpty())
+                <div class="p-6">
+                    @if ($kataKunci !== '' || $jenisFilter !== '' || $kelengkapanFilter !== '')
+                        <x-empty-state
+                            title="Tidak ada data kos yang cocok"
+                            description="Ubah kata kunci pencarian atau filter kelengkapan untuk melihat data kos lainnya."
+                            actionLabel="Reset Filter"
+                            :actionUrl="route('admin.kos.index')"
+                        />
+                    @else
+                        <div class="rounded-2xl border border-[#E5ECE9] bg-[#F3F6F5]/50 px-6 py-10 text-center">
+                            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#E8F6EF] text-[#087A4D]">
+                                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" />
+                                </svg>
+                            </div>
+                            <h3 class="mt-4 font-heading text-lg font-semibold text-[#172B29]">Belum ada data kos</h3>
+                            <p class="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-[#526461]">
+                                Sistem pendukung keputusan TOPSIS belum memiliki data alternatif kos untuk dianalisis. Tambahkan alternatif secara manual atau impor berkas CSV.
+                            </p>
+                            <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                                <a href="{{ route('admin.kos.create') }}" class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#087A4D] px-5 text-sm font-semibold text-white hover:bg-[#06643F]">
+                                    Tambah Kos
+                                </a>
+                                <a href="{{ route('admin.impor.create') }}" class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#74827F] bg-white px-5 text-sm font-semibold text-[#172B29] hover:bg-[#F3F6F5]">
+                                    Impor CSV
+                                </a>
+                            </div>
+                        </div>
+                    @endif
                 </div>
-            @endif
-        @else
-            <section class="overflow-hidden rounded-2xl border border-[#E5ECE9] bg-white">
+            @else
                 <div class="w-full overflow-x-auto">
                     <table class="w-full min-w-[980px] divide-y divide-[#E5ECE9] text-left text-sm">
                         <thead class="bg-[#F3F6F5] text-xs font-semibold text-[#526461]">
@@ -241,8 +241,8 @@
                         {{ $daftarKos->links() }}
                     </div>
                 @endif
-            </section>
-        @endif
+            @endif
+        </section>
 
         <x-alert type="info">
             Hanya data kos dengan status <strong>Data Lengkap</strong> (seluruh kriteria aktif terisi valid) dan berstatus <strong>Aktif</strong> yang diikutsertakan dalam pembentukan matriks keputusan X dan perhitungan TOPSIS.
