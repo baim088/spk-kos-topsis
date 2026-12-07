@@ -58,7 +58,7 @@
                 <x-stat-card label="Alternatif Dinilai" :value="count($barisKos).' Kos'" tone="success" note="Lolos filter dan lengkap" />
                 <x-stat-card label="Kriteria Aktif" :value="count($kriteriaList).' Parameter'" :note="$jumlahCost.' Biaya, '.$jumlahBenefit.' Manfaat'" />
                 <x-stat-card label="Filter Jenis" :value="$hasil['filter']['jenis'] === 'semua' ? 'Semua' : ucfirst($hasil['filter']['jenis'])" note="Sesuai parameter sesi terakhir" />
-                <x-stat-card label="Total Bobot Normal" :value="number_format($totalBobotNormal, 4, ',', '.')" tone="success" note="Tervalidasi sama dengan 1" />
+                <x-stat-card label="Total Bobot Normal" :value="round($totalBobotNormal * 100).'%'" tone="success" note="Tervalidasi sama dengan 100%" />
             </div>
 
             {{-- Jump Links Tahapan --}}
@@ -168,7 +168,7 @@
                 <x-slot:description>
                     Perkalian matriks normalisasi dengan bobot ternormalisasi:
                     @foreach ($kriteriaList as $krit)
-                        {{ $krit['kode'] }}={{ number_format((float) $krit['bobot_normal'], 4, ',', '.') }}@if (! $loop->last), @endif
+                        {{ $krit['kode'] }}={{ round((float) $krit['bobot_normal'] * 100) }}%@if (! $loop->last), @endif
                     @endforeach
                 </x-slot:description>
 
@@ -178,7 +178,7 @@
                             <th scope="col" class="px-4 py-3">Alternatif</th>
                             @foreach ($kriteriaList as $krit)
                                 <th scope="col" class="whitespace-nowrap px-4 py-3 text-right">
-                                    {{ $krit['kode'] }} (w<sub>j</sub>={{ number_format((float) $krit['bobot_normal'], 4, ',', '.') }})
+                                    {{ $krit['kode'] }} (w<sub>j</sub>={{ round((float) $krit['bobot_normal'] * 100) }}%)
                                 </th>
                             @endforeach
                         </tr>

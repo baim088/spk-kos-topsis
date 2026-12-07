@@ -63,21 +63,21 @@
                                 <li class="flex items-center justify-between gap-2 py-2">
                                     <span class="font-medium text-[#172B29]">{{ $item->kode }} {{ $item->nama }}</span>
                                     <span class="font-semibold text-[#172B29] tabular-nums">
-                                        {{ number_format($item->bobot, 2, ',', '.') }} ({{ round($item->bobot * 100) }}%)
+                                        {{ round($item->bobot * 100) }}%
                                     </span>
                                 </li>
                             @endforeach
                         </ul>
                         <div class="flex items-center justify-between border-t border-[#E5ECE9] pt-3 text-xs font-semibold">
                             <span>Total Bobot Saat Ini:</span>
-                            <span class="tabular-nums text-[#087A4D]">{{ number_format($totalBobotAktif, 2, ',', '.') }}</span>
+                            <span class="tabular-nums text-[#087A4D]">{{ round($totalBobotAktif * 100) }}%</span>
                         </div>
                     @endif
                 </section>
 
                 <section class="rounded-2xl border border-[#E5ECE9] bg-white p-5 space-y-2 text-xs leading-relaxed text-[#526461]">
                     <h2 class="font-heading text-sm font-semibold text-[#172B29]">Aturan Komputasi TOPSIS</h2>
-                    <p>Akumulasi bobot seluruh kriteria aktif sebaiknya bernilai tepat 1,00. Jika total bobot berubah setelah menambah kriteria, gunakan tombol <strong>Normalisasi Bobot</strong> di halaman Data Kriteria.</p>
+                    <p>Akumulasi bobot seluruh kriteria aktif sebaiknya bernilai tepat 100%. Jika total bobot berubah setelah menambah kriteria, gunakan tombol <strong>Normalisasi Bobot</strong> di halaman Data Kriteria.</p>
                     @if ($kampus)
                         <p class="pt-1 text-[#172B29]">
                             <strong>Titik Acuan Jarak:</strong> {{ $kampus['nama'] }} ({{ number_format($kampus['latitude'], 4, ',', '.') }}, {{ number_format($kampus['longitude'], 4, ',', '.') }})

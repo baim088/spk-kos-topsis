@@ -148,7 +148,7 @@
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <span class="text-sm font-medium text-[#172B29]">Total Bobot:</span>
                                 <span data-weight-total class="text-base font-bold text-[#172B29] tabular-nums">
-                                    {{ number_format($totalBobotDefault, 2, ',', '.') }} ({{ round($totalBobotDefault * 100) }}%)
+                                    {{ round($totalBobotDefault * 100) }}%
                                 </span>
                             </div>
                             <p data-weight-status class="mt-1.5 text-xs font-medium text-[#526461]"></p>

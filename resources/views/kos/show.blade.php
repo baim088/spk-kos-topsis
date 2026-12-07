@@ -96,7 +96,7 @@
                                                 {{ $kriteria->kode }} - {{ $kriteria->nama }}
                                             </p>
                                             <p class="text-[11px] text-[#526461] tabular-nums">
-                                                Bobot: {{ number_format($bobotTampil, 2, ',', '.') }} ({{ round($bobotTampil * 100) }}%)
+                                                Bobot: {{ round($bobotTampil * 100) }}%
                                             </p>
                                         </div>
                                         @if ($kriteria->tipe === \App\Enums\TipeKriteria::Benefit)

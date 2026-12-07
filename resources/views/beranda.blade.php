@@ -318,7 +318,7 @@
                             <div class="mt-4 flex items-center justify-between border-t border-[#E5ECE9] pt-3 text-xs">
                                 <span class="text-[#526461]">Satuan: <strong class="text-[#172B29]">{{ $kriteria->satuan }}</strong></span>
                                 <span class="text-[#526461] tabular-nums">
-                                    Bobot: <strong class="text-[#172B29]">{{ number_format($kriteria->bobot, 2, ',', '.') }} ({{ round($kriteria->bobot * 100) }}%)</strong>
+                                    Bobot: <strong class="text-[#172B29]">{{ round($kriteria->bobot * 100) }}%</strong>
                                 </span>
                             </div>
                         </div>

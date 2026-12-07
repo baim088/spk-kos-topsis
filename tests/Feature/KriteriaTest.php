@@ -90,6 +90,6 @@ class KriteriaTest extends TestCase
         $this->actingAs($admin)
             ->get('/admin/kriteria')
             ->assertOk()
-            ->assertSee('Bobot sesuai (1,00)');
+            ->assertSee('Bobot sesuai (100%)');
     }
 }

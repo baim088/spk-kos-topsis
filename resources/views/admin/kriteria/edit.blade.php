@@ -64,14 +64,14 @@
                                 <li class="flex items-center justify-between gap-2 py-2 {{ $item->id === $kriteria->id ? 'font-bold text-[#087A4D]' : 'text-[#172B29]' }}">
                                     <span>{{ $item->kode }} {{ $item->nama }}</span>
                                     <span class="tabular-nums">
-                                        {{ number_format($item->bobot, 2, ',', '.') }} ({{ round($item->bobot * 100) }}%)
+                                        {{ round($item->bobot * 100) }}%
                                     </span>
                                 </li>
                             @endforeach
                         </ul>
                         <div class="flex items-center justify-between border-t border-[#E5ECE9] pt-3 text-xs font-semibold">
                             <span>Total Bobot Saat Ini:</span>
-                            <span class="tabular-nums text-[#087A4D]">{{ number_format($totalBobotAktif, 2, ',', '.') }}</span>
+                            <span class="tabular-nums text-[#087A4D]">{{ round($totalBobotAktif * 100) }}%</span>
                         </div>
                     @endif
                 </section>

@@ -264,8 +264,6 @@ function initWeightControls() {
     const statusEl = form.querySelector('[data-weight-status]');
     const submitBtn = form.querySelector('button[type="submit"]');
 
-    const formatId = (val) => val.toFixed(2).replace('.', ',');
-
     const updateSummary = () => {
         let total = 0;
         let hasNegative = false;
@@ -282,7 +280,7 @@ function initWeightControls() {
 
         const persen = Math.round(total * 100);
         if (totalEl) {
-            totalEl.textContent = `${formatId(total)} (${persen}%)`;
+            totalEl.textContent = `${persen}%`;
         }
 
         if (statusEl) {
@@ -290,13 +288,13 @@ function initWeightControls() {
                 statusEl.textContent = 'Bobot tidak boleh bernilai negatif.';
                 statusEl.className = 'mt-1.5 text-xs font-medium text-[#991B1B]';
             } else if (total <= 0) {
-                statusEl.textContent = 'Total bobot harus lebih dari 0 agar perhitungan dapat dijalankan.';
+                statusEl.textContent = 'Total bobot harus lebih dari 0% agar perhitungan dapat dijalankan.';
                 statusEl.className = 'mt-1.5 text-xs font-medium text-[#991B1B]';
             } else if (Math.abs(total - 1.0) > 0.005) {
-                statusEl.textContent = 'Total bobot berbeda dari 1,00. Sistem akan menormalisasi otomatis saat menghitung.';
+                statusEl.textContent = 'Total bobot berbeda dari 100%. Sistem akan menormalisasi otomatis saat menghitung.';
                 statusEl.className = 'mt-1.5 text-xs font-medium text-[#1E40AF]';
             } else {
-                statusEl.textContent = 'Total bobot sudah seimbang (1,00).';
+                statusEl.textContent = 'Total bobot sudah seimbang (100%).';
                 statusEl.className = 'mt-1.5 text-xs font-medium text-[#087A4D]';
             }
         }

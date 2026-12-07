@@ -27,9 +27,9 @@
             <x-stat-card label="Kriteria Aktif" :value="$jumlahAktif" tone="success" note="Diikutkan dalam perhitungan TOPSIS" />
             <x-stat-card
                 label="Total Bobot Aktif"
-                :value="number_format($totalBobotAktif, 2, ',', '.')"
+                :value="round($totalBobotAktif * 100).'%'"
                 :tone="$bobotValid ? 'success' : 'warning'"
-                :note="$bobotValid ? '100% terdistribusi valid' : 'Belum sama dengan 1,00'"
+                :note="$bobotValid ? '100% terdistribusi valid' : 'Belum sama dengan 100%'"
             />
         </div>
 
@@ -39,10 +39,10 @@
                 <div>
                     <div class="flex flex-wrap items-center gap-2.5">
                         <h2 class="font-heading text-base font-semibold text-[#172B29]">
-                            Validasi Bobot Kriteria Aktif: <span class="tabular-nums">{{ number_format($totalBobotAktif, 2, ',', '.') }} ({{ round($totalBobotAktif * 100) }}%)</span>
+                            Validasi Bobot Kriteria Aktif: <span class="tabular-nums">{{ round($totalBobotAktif * 100) }}%</span>
                         </h2>
                         @if ($bobotValid)
-                            <x-status-badge variant="success" label="Bobot sesuai (1,00)" />
+                            <x-status-badge variant="success" label="Bobot sesuai (100%)" />
                         @else
                             <x-status-badge variant="warning" label="Bobot belum sesuai" />
                         @endif
@@ -53,9 +53,9 @@
                         @elseif ($totalBobotAktif <= 0)
                             Total bobot kriteria aktif bernilai nol. Isi bobot positif pada minimal satu kriteria aktif untuk dapat menormalisasi.
                         @elseif ($bobotValid)
-                            Akumulasi bobot seluruh kriteria aktif telah bernilai tepat 1,00. Matriks terbobot TOPSIS siap dihitung.
+                            Akumulasi bobot seluruh kriteria aktif telah bernilai tepat 100%. Matriks terbobot TOPSIS siap dihitung.
                         @else
-                            Akumulasi bobot aktif saat ini {{ number_format($totalBobotAktif, 4, ',', '.') }}. Jalankan Normalisasi Bobot untuk menyesuaikan proporsi otomatis menjadi 1,0000.
+                            Akumulasi bobot aktif saat ini {{ round($totalBobotAktif * 100) }}%. Jalankan Normalisasi Bobot untuk menyesuaikan proporsi otomatis menjadi 100%.
                         @endif
                     </p>
                 </div>
@@ -77,7 +77,7 @@
                 <div class="flex flex-wrap gap-2 border-t border-[#E5ECE9] pt-3 text-xs">
                     @foreach ($kriteriaAktif as $aktifItem)
                         <span class="rounded-lg bg-[#F3F6F5] px-2.5 py-1 text-[#172B29] tabular-nums">
-                            {{ $aktifItem->kode }}: <strong>{{ number_format($aktifItem->bobot, 2, ',', '.') }}</strong> ({{ round($aktifItem->bobot * 100) }}%)
+                            {{ $aktifItem->kode }}: <strong>{{ round($aktifItem->bobot * 100) }}%</strong>
                         </span>
                     @endforeach
                 </div>
@@ -167,8 +167,7 @@
                                         @endif
                                     </td>
                                     <td class="whitespace-nowrap px-4 py-3.5 text-right font-semibold text-[#172B29] tabular-nums">
-                                        {{ number_format($kriteria->bobot, 4, ',', '.') }}
-                                        <span class="text-xs font-normal text-[#526461]">({{ round($kriteria->bobot * 100) }}%)</span>
+                                        {{ round($kriteria->bobot * 100) }}%
                                     </td>
                                     <td class="whitespace-nowrap px-4 py-3.5">
                                         @if ($kriteria->aktif)

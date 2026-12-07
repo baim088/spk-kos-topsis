@@ -53,9 +53,9 @@
 
             <x-stat-card
                 label="Total Bobot"
-                :value="number_format($totalBobotAktif, 2, ',', '.')"
+                :value="round($totalBobotAktif * 100).'%'"
                 :tone="$bobotValid ? 'success' : 'warning'"
-                :note="$bobotValid ? 'Sesuai (100%)' : 'Belum sama dengan 1,00'"
+                :note="$bobotValid ? 'Sesuai (100%)' : 'Belum sama dengan 100%'"
             >
                 <x-slot:icon>
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -145,7 +145,7 @@
                                                 />
                                             </td>
                                             <td class="whitespace-nowrap px-3.5 py-2.5 text-right font-semibold text-[#172B29] tabular-nums">
-                                                {{ number_format($kriteria->bobot, 2, ',', '.') }} ({{ round($kriteria->bobot * 100) }}%)
+                                                {{ round($kriteria->bobot * 100) }}%
                                             </td>
                                         </tr>
                                     @endforeach
@@ -156,7 +156,7 @@
                         <div class="flex items-center justify-between rounded-xl border border-[#E5ECE9] bg-[#F3F6F5] px-4 py-2.5 text-sm">
                             <span class="font-medium text-[#172B29]">Status Verifikasi Pembobotan</span>
                             <div class="flex items-center gap-2">
-                                <span class="font-bold text-[#172B29] tabular-nums">Total: {{ number_format($totalBobotAktif, 2, ',', '.') }}</span>
+                                <span class="font-bold text-[#172B29] tabular-nums">Total: {{ round($totalBobotAktif * 100) }}%</span>
                                 <x-status-badge :variant="$bobotValid ? 'success' : 'warning'" :label="$bobotValid ? 'Valid' : 'Perlu Normalisasi'" />
                             </div>
                         </div>

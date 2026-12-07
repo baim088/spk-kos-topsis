@@ -76,7 +76,7 @@
                         <div class="flex flex-wrap gap-1.5 pt-1">
                             @foreach ($hasil['kriteria'] as $krit)
                                 <span class="rounded-md border border-[#E5ECE9] bg-[#F3F6F5] px-2 py-0.5 text-[11px] text-[#172B29] tabular-nums">
-                                    {{ $krit['kode'] }}: <strong>{{ number_format((float) $krit['bobot_normal'], 4, ',', '.') }}</strong>
+                                    {{ $krit['kode'] }}: <strong>{{ round((float) $krit['bobot_normal'] * 100) }}%</strong>
                                 </span>
                             @endforeach
                         </div>
