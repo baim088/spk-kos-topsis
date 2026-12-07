@@ -12,7 +12,7 @@
         Langsung ke konten admin
     </a>
 
-    <div class="min-h-dvh lg:flex">
+    <div class="min-h-dvh overflow-x-clip lg:flex">
         {{-- Sidebar Desktop --}}
         <aside class="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-60 lg:flex-col lg:bg-[#003F3B] lg:text-white">
             @include('layouts.partials.admin-sidebar-content')
@@ -42,7 +42,7 @@
         </div>
 
         {{-- Konten Utama --}}
-        <div class="flex min-h-dvh flex-1 flex-col lg:pl-60">
+        <div class="flex min-h-dvh min-w-0 flex-1 flex-col lg:pl-60">
             <header class="sticky top-0 z-30 flex items-center justify-between border-b border-[#E5ECE9] bg-white px-4 py-3 lg:hidden">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 font-heading text-base font-bold text-[#172B29]">
                     <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#003F3B] text-white">
@@ -67,7 +67,7 @@
                 </button>
             </header>
 
-            <main id="admin-main" class="flex-1 p-4 sm:p-6 lg:p-8">
+            <main id="admin-main" class="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
                 <div class="mx-auto max-w-7xl space-y-6">
                     @if (session('sukses'))
                         <x-alert type="success" :message="session('sukses')" />

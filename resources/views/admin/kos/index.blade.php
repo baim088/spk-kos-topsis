@@ -50,8 +50,8 @@
 
         {{-- Pencarian & Filter --}}
         <section class="rounded-2xl border border-[#E5ECE9] bg-white p-4 sm:p-5">
-            <form method="GET" action="{{ route('admin.kos.index') }}" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
-                <div class="lg:col-span-5">
+            <form method="GET" action="{{ route('admin.kos.index') }}" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-center">
+                <div class="min-w-0 sm:col-span-2 lg:col-span-5">
                     <label for="cari" class="sr-only">Cari nama atau alamat kos</label>
                     <input
                         id="cari"
@@ -63,12 +63,12 @@
                     >
                 </div>
 
-                <div class="lg:col-span-3">
+                <div class="min-w-0 lg:col-span-2">
                     <label for="jenis_kelamin" class="sr-only">Filter jenis kos</label>
                     <select
                         id="jenis_kelamin"
                         name="jenis_kelamin"
-                        class="block min-h-[44px] w-full rounded-lg border border-[#74827F] bg-white px-3.5 text-sm text-[#172B29]"
+                        class="block min-h-[44px] w-full rounded-lg border border-[#74827F] bg-white px-3 text-sm text-[#172B29]"
                     >
                         <option value="">Semua Jenis</option>
                         @foreach ($jenisOptions as $opsi)
@@ -79,12 +79,12 @@
                     </select>
                 </div>
 
-                <div class="lg:col-span-2">
+                <div class="min-w-0 lg:col-span-3">
                     <label for="kelengkapan" class="sr-only">Filter kelengkapan data</label>
                     <select
                         id="kelengkapan"
                         name="kelengkapan"
-                        class="block min-h-[44px] w-full rounded-lg border border-[#74827F] bg-white px-3.5 text-sm text-[#172B29]"
+                        class="block min-h-[44px] w-full rounded-lg border border-[#74827F] bg-white px-3 text-sm text-[#172B29]"
                     >
                         <option value="">Semua Kelengkapan</option>
                         <option value="lengkap" @selected($kelengkapanFilter === 'lengkap')>Data Lengkap</option>
@@ -92,17 +92,17 @@
                     </select>
                 </div>
 
-                <div class="flex gap-2 lg:col-span-2">
+                <div class="flex min-w-0 gap-2 sm:col-span-2 lg:col-span-2">
                     <button
                         type="submit"
-                        class="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-lg bg-[#087A4D] px-4 text-sm font-semibold text-white hover:bg-[#06643F]"
+                        class="inline-flex min-h-[44px] flex-1 items-center justify-center whitespace-nowrap rounded-lg bg-[#087A4D] px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#06643F]"
                     >
                         Cari
                     </button>
                     @if ($kataKunci !== '' || $jenisFilter !== '' || $kelengkapanFilter !== '')
                         <a
                             href="{{ route('admin.kos.index') }}"
-                            class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#74827F] bg-white px-3 text-sm font-medium text-[#172B29] hover:bg-[#F3F6F5]"
+                            class="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-lg border border-[#74827F] bg-white px-3 text-sm font-medium text-[#172B29] transition-colors duration-150 hover:bg-[#F3F6F5]"
                         >
                             Reset
                         </a>
@@ -141,19 +141,19 @@
                 </div>
             @endif
         @else
-            <section class="rounded-2xl border border-[#E5ECE9] bg-white">
-                <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-[#E5ECE9] text-left text-sm">
+            <section class="overflow-hidden rounded-2xl border border-[#E5ECE9] bg-white">
+                <div class="w-full overflow-x-auto">
+                    <table class="w-full min-w-[980px] divide-y divide-[#E5ECE9] text-left text-sm">
                         <thead class="bg-[#F3F6F5] text-xs font-semibold text-[#526461]">
                             <tr>
-                                <th scope="col" class="px-4 py-3.5">Nama Kos</th>
-                                <th scope="col" class="px-4 py-3.5">Alamat</th>
-                                <th scope="col" class="px-4 py-3.5">Jenis</th>
-                                <th scope="col" class="px-4 py-3.5 text-right">Harga</th>
-                                <th scope="col" class="px-4 py-3.5 text-right">Jarak</th>
-                                <th scope="col" class="px-4 py-3.5">Kelengkapan Data</th>
-                                <th scope="col" class="px-4 py-3.5">Status</th>
-                                <th scope="col" class="px-4 py-3.5 text-right">Aksi</th>
+                                <th scope="col" class="w-[270px] min-w-[240px] px-4 py-3.5">Nama Kos</th>
+                                <th scope="col" class="w-[210px] min-w-[180px] px-4 py-3.5">Alamat</th>
+                                <th scope="col" class="whitespace-nowrap px-4 py-3.5">Jenis</th>
+                                <th scope="col" class="whitespace-nowrap px-4 py-3.5 text-right">Harga</th>
+                                <th scope="col" class="whitespace-nowrap px-4 py-3.5 text-right">Jarak</th>
+                                <th scope="col" class="whitespace-nowrap px-4 py-3.5">Kelengkapan</th>
+                                <th scope="col" class="whitespace-nowrap px-4 py-3.5">Status</th>
+                                <th scope="col" class="whitespace-nowrap px-4 py-3.5 text-right">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-[#E5ECE9] bg-white">
@@ -164,13 +164,15 @@
                                     $lengkap = $kos->isDataLengkap($kriteriaAktif);
                                 @endphp
                                 <tr class="hover:bg-[#F3F6F5]/50 {{ ! $lengkap ? 'bg-[#FEF3C7]/20' : '' }}">
-                                    <td class="px-4 py-3.5 font-medium text-[#172B29]">
-                                        <a href="{{ route('admin.kos.edit', $kos) }}" class="hover:text-[#087A4D] hover:underline">
+                                    <td class="w-[270px] min-w-[240px] px-4 py-3.5 font-medium text-[#172B29]">
+                                        <a href="{{ route('admin.kos.edit', $kos) }}" class="line-clamp-2 leading-snug hover:text-[#087A4D] hover:underline" title="{{ $kos->nama }}">
                                             {{ $kos->nama }}
                                         </a>
                                     </td>
-                                    <td class="max-w-xs truncate px-4 py-3.5 text-[#526461]" title="{{ $kos->alamat }}">
-                                        {{ $kos->alamat }}
+                                    <td class="w-[210px] min-w-[180px] px-4 py-3.5 text-[#526461]">
+                                        <span class="block max-w-[210px] truncate" title="{{ $kos->alamat }}">
+                                            {{ $kos->alamat }}
+                                        </span>
                                     </td>
                                     <td class="whitespace-nowrap px-4 py-3.5">
                                         <x-status-badge variant="neutral" :label="$kos->jenis_kelamin->label()" />
