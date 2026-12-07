@@ -108,7 +108,7 @@ class RekomendasiTest extends TestCase
 
         $kosAktif = Kos::factory()->create([
             'nama' => 'Kos Publik Aktif',
-            'deskripsi' => 'AC, WiFi, Lemari',
+            'deskripsi' => 'AC; WiFi; Tanpa Kasur; WiFi',
             'aktif' => true,
         ]);
         $this->isiSemuaNilai($kosAktif, $kriteriaMap, 1200000, 1.2, 12, 3, 1, 2);
@@ -118,7 +118,9 @@ class RekomendasiTest extends TestCase
         $this->get("/kos/{$kosAktif->slug}")
             ->assertOk()
             ->assertSee('Kos Publik Aktif')
-            ->assertSee('WiFi');
+            ->assertSee('WiFi')
+            ->assertSee('Tanpa Kasur')
+            ->assertSee('3 item tercatat');
 
         $this->get("/kos/{$kosNonaktif->slug}")->assertNotFound();
     }

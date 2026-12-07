@@ -19,10 +19,24 @@ class KosPublikController extends Controller
         $kriteriaAktif = Kriteria::query()->aktif()->terurut()->get();
         $kampus = Pengaturan::koordinatKampus();
 
-        $daftarFasilitas = array_values(array_filter(
-            array_map('trim', explode(',', (string) $kos->deskripsi)),
-            static fn (string $item): bool => $item !== ''
-        ));
+        $potonganFasilitas = preg_split('/[;\r\n,]+/', (string) $kos->deskripsi) ?: [];
+        $daftarFasilitas = [];
+        $sudahTercatat = [];
+
+        foreach ($potonganFasilitas as $item) {
+            $bersih = trim($item);
+            if ($bersih === '') {
+                continue;
+            }
+
+            $kunciUnik = mb_strtolower((string) preg_replace('/\s+/', ' ', $bersih));
+            if (isset($sudahTercatat[$kunciUnik])) {
+                continue;
+            }
+
+            $sudahTercatat[$kunciUnik] = true;
+            $daftarFasilitas[] = $bersih;
+        }
 
         $sesiTerakhir = session('rekomendasi.terakhir');
         $sesiItem = null;

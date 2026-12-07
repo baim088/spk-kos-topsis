@@ -132,15 +132,38 @@
                 </section>
 
                 <section class="rounded-2xl border border-[#E5ECE9] bg-white p-6 space-y-4">
-                    <h2 class="font-heading text-lg font-semibold text-[#172B29]">Deskripsi &amp; Fasilitas Tercatat</h2>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="font-heading text-lg font-semibold text-[#172B29]">Deskripsi &amp; Fasilitas Tercatat</h2>
+                        @if ($daftarFasilitas !== [])
+                            <span class="rounded-full bg-[#F3F6F5] px-3 py-1 text-xs font-medium text-[#526461] tabular-nums">
+                                {{ count($daftarFasilitas) }} item tercatat
+                            </span>
+                        @endif
+                    </div>
 
                     @if ($daftarFasilitas === [])
                         <p class="text-sm text-[#526461]">Deskripsi dan daftar fasilitas rinci belum tersedia untuk kos ini.</p>
                     @else
-                        <ul class="flex flex-wrap gap-2">
+                        <ul class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                             @foreach ($daftarFasilitas as $fasilitas)
-                                <li class="rounded-lg border border-[#E5ECE9] bg-[#F3F6F5] px-3 py-2 text-sm font-medium text-[#172B29]">
-                                    {{ $fasilitas }}
+                                @php
+                                    $tidakTersedia = str_starts_with(mb_strtolower($fasilitas), 'tanpa ');
+                                @endphp
+                                <li class="flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm {{ $tidakTersedia ? 'border-[#E5ECE9] bg-[#F3F6F5]/65 text-[#526461]' : 'border-[#E5ECE9] bg-[#F3F6F5] font-medium text-[#172B29]' }}">
+                                    @if ($tidakTersedia)
+                                        <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E5ECE9] text-[#526461]" aria-hidden="true">
+                                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14" />
+                                            </svg>
+                                        </span>
+                                    @else
+                                        <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E8F6EF] text-[#087A4D]" aria-hidden="true">
+                                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </span>
+                                    @endif
+                                    <span class="leading-snug">{{ $fasilitas }}</span>
                                 </li>
                             @endforeach
                         </ul>
