@@ -175,8 +175,8 @@
     </section>
 
     {{-- Section 2: Cara Kerja (Latar Putih #FFFFFF) --}}
-    <section id="cara-kerja" class="border-t border-[#E5ECE9] bg-white py-14 lg:py-20">
-        <div class="mx-auto max-w-[1200px] space-y-8 px-4 sm:px-6 lg:px-8">
+    <section id="cara-kerja" class="border-t border-[#E5ECE9] bg-white py-14 lg:flex lg:min-h-dvh lg:flex-col lg:justify-center lg:py-24">
+        <div class="mx-auto w-full max-w-[1200px] space-y-8 px-4 sm:px-6 lg:space-y-10 lg:px-8">
             <div class="max-w-2xl">
                 <h2 class="font-heading text-xl font-semibold text-[#172B29] sm:text-2xl">Bagaimana Sistem Membantu Keputusanmu?</h2>
                 <p class="mt-1.5 text-sm text-[#526461]">
@@ -213,8 +213,8 @@
     </section>
 
     {{-- Section 3: Alur Kerja Sistem Interaktif (Latar Canvas #F3F6F5) --}}
-    <section id="alur-kerja" class="border-t border-[#E5ECE9] bg-[#F3F6F5] py-14 lg:py-20">
-        <div class="mx-auto max-w-[1200px] space-y-8 px-4 sm:px-6 lg:px-8">
+    <section id="alur-kerja" class="border-t border-[#E5ECE9] bg-[#F3F6F5] py-14 lg:flex lg:min-h-dvh lg:flex-col lg:justify-center lg:py-24">
+        <div class="mx-auto w-full max-w-[1200px] space-y-8 px-4 sm:px-6 lg:space-y-10 lg:px-8">
             <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div class="max-w-2xl">
                     <h2 class="font-heading text-xl font-semibold text-[#172B29] sm:text-2xl">Alur Kerja Sistem TOPSIS</h2>
@@ -278,8 +278,8 @@
     </section>
 
     {{-- Section 4: Daftar Kriteria Penilaian Dinamis (Latar Putih #FFFFFF) --}}
-    <section id="kriteria-penilaian" class="border-t border-[#E5ECE9] bg-white py-14 lg:py-20">
-        <div class="mx-auto max-w-[1200px] space-y-6 px-4 sm:px-6 lg:px-8">
+    <section id="kriteria-penilaian" class="border-t border-[#E5ECE9] bg-white py-14 lg:flex lg:min-h-dvh lg:flex-col lg:justify-center lg:py-24">
+        <div class="mx-auto w-full max-w-[1200px] space-y-6 px-4 sm:px-6 lg:space-y-8 lg:px-8">
             <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                     <h2 class="font-heading text-xl font-semibold text-[#172B29] sm:text-2xl">Kriteria Penilaian Aktif</h2>
@@ -329,8 +329,8 @@
     </section>
 
     {{-- Section 5: Pratinjau Peringkat Teratas Default (Latar Canvas #F3F6F5) --}}
-    <section id="peringkat-teratas" class="border-t border-[#E5ECE9] bg-[#F3F6F5] py-14 lg:py-20">
-        <div class="mx-auto max-w-[1200px] space-y-5 px-4 sm:px-6 lg:px-8">
+    <section id="peringkat-teratas" class="border-t border-[#E5ECE9] bg-[#F3F6F5] py-14 lg:flex lg:min-h-dvh lg:flex-col lg:justify-center lg:py-24">
+        <div class="mx-auto w-full max-w-[1200px] space-y-5 px-4 sm:px-6 lg:space-y-8 lg:px-8">
             <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                     <h2 class="font-heading text-xl font-semibold text-[#172B29] sm:text-2xl">Peringkat Teratas Saat Ini (Bobot Default)</h2>

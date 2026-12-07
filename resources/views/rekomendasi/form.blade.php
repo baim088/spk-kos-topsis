@@ -33,9 +33,9 @@
         <form method="POST" action="{{ route('rekomendasi.hitung') }}" class="space-y-6" data-weight-form data-prevent-double-submit>
             @csrf
 
-            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
                 {{-- Kolom Kiri: Bagian A Filter Pencarian --}}
-                <div class="space-y-6 lg:col-span-5">
+                <div class="space-y-6 lg:sticky lg:top-24 lg:col-span-5">
                     <section class="rounded-2xl border border-[#E5ECE9] bg-white p-6 space-y-5">
                         <div>
                             <h2 class="font-heading text-lg font-semibold text-[#172B29]">Bagian A: Filter Pencarian</h2>

@@ -64,7 +64,7 @@
         </section>
 
         {{-- Grid Utama 2 Kolom --}}
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
             {{-- Kolom Kiri: Evaluasi Kriteria & Fasilitas --}}
             <div class="space-y-6 lg:col-span-8">
                 <section class="rounded-2xl border border-[#E5ECE9] bg-white p-6 space-y-4">
@@ -169,40 +169,10 @@
                         </ul>
                     @endif
                 </section>
-
-                <section class="rounded-2xl border border-[#E5ECE9] bg-white p-6 space-y-3">
-                    <h2 class="font-heading text-base font-semibold text-[#172B29]">Sumber Listing &amp; Lokasi Koordinat</h2>
-                    <dl class="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
-                        <div>
-                            <dt class="text-xs text-[#526461]">Koordinat Kos</dt>
-                            <dd class="mt-0.5 font-medium text-[#172B29] tabular-nums">
-                                {{ number_format($kos->latitude, 6, ',', '.') }}, {{ number_format($kos->longitude, 6, ',', '.') }}
-                            </dd>
-                        </div>
-                        @if ($kampus)
-                            <div>
-                                <dt class="text-xs text-[#526461]">Kampus Acuan</dt>
-                                <dd class="mt-0.5 font-medium text-[#172B29]">{{ $kampus['nama'] }}</dd>
-                            </div>
-                        @endif
-                    </dl>
-                    @if ($kos->tautan_sumber)
-                        <div class="pt-2">
-                            <a
-                                href="{{ $kos->tautan_sumber }}"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="inline-flex min-h-[40px] items-center rounded-lg border border-[#E5ECE9] bg-[#F3F6F5] px-3.5 text-xs font-semibold text-[#172B29] hover:bg-[#E8F6EF] hover:text-[#087A4D]"
-                            >
-                                Buka Halaman Listing Sumber
-                            </a>
-                        </div>
-                    @endif
-                </section>
             </div>
 
-            {{-- Kolom Kanan: Ringkasan Skor TOPSIS Sesi (jika ada) --}}
-            <div class="space-y-6 lg:col-span-4">
+            {{-- Kolom Kanan: Ringkasan Skor TOPSIS & Sumber Lokasi --}}
+            <aside class="space-y-6 lg:sticky lg:top-24 lg:col-span-4">
                 @if ($sesiItem !== null)
                     <section class="rounded-2xl border border-[#087A4D]/30 bg-white p-6 space-y-4">
                         <div class="flex items-center justify-between gap-2">
@@ -264,7 +234,37 @@
                         </a>
                     </section>
                 @endif
-            </div>
+
+                <section class="rounded-2xl border border-[#E5ECE9] bg-white p-6 space-y-3">
+                    <h2 class="font-heading text-base font-semibold text-[#172B29]">Sumber Listing &amp; Lokasi Koordinat</h2>
+                    <dl class="space-y-3 text-sm">
+                        <div>
+                            <dt class="text-xs text-[#526461]">Koordinat Kos</dt>
+                            <dd class="mt-0.5 font-medium text-[#172B29] tabular-nums">
+                                {{ number_format($kos->latitude, 6, ',', '.') }}, {{ number_format($kos->longitude, 6, ',', '.') }}
+                            </dd>
+                        </div>
+                        @if ($kampus)
+                            <div>
+                                <dt class="text-xs text-[#526461]">Kampus Acuan</dt>
+                                <dd class="mt-0.5 font-medium text-[#172B29]">{{ $kampus['nama'] }}</dd>
+                            </div>
+                        @endif
+                    </dl>
+                    @if ($kos->tautan_sumber)
+                        <div class="pt-1">
+                            <a
+                                href="{{ $kos->tautan_sumber }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg border border-[#E5ECE9] bg-[#F3F6F5] px-3.5 text-xs font-semibold text-[#172B29] transition-colors duration-150 hover:bg-[#E8F6EF] hover:text-[#087A4D]"
+                            >
+                                Buka Halaman Listing Sumber
+                            </a>
+                        </div>
+                    @endif
+                </section>
+            </aside>
         </div>
     </div>
 </x-app-layout>

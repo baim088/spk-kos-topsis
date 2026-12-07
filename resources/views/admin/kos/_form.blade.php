@@ -1,6 +1,6 @@
 @props(['kos' => null, 'jenisOptions', 'kriteriaAktif', 'kampus' => null])
 
-<div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
     {{-- Kolom Kiri: Form Utama --}}
     <div class="space-y-6 lg:col-span-8">
         {{-- Bagian 1: Data Umum Kos --}}
@@ -256,7 +256,7 @@
     </div>
 
     {{-- Kolom Kanan: Panel Audit Kelengkapan & Kampus Acuan --}}
-    <aside class="space-y-6 lg:col-span-4">
+    <aside class="space-y-6 lg:sticky lg:top-6 lg:col-span-4">
         <section class="rounded-2xl border border-[#E5ECE9] bg-white p-5 space-y-4">
             <div class="flex items-center justify-between gap-2">
                 <h2 class="font-heading text-sm font-semibold text-[#172B29]">Status Kelengkapan Data</h2>

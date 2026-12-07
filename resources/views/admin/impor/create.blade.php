@@ -22,7 +22,7 @@
             </a>
         </div>
 
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
             {{-- Form Unggah --}}
             <section class="rounded-2xl border border-[#E5ECE9] bg-white p-6 lg:col-span-7">
                 <h2 class="font-heading text-base font-semibold text-[#172B29]">Unggah Berkas CSV</h2>

@@ -79,7 +79,7 @@
         </div>
 
         {{-- Grid Konten Utama --}}
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
             {{-- Kolom Kiri: Kelengkapan Data & Tabel Kriteria Aktif --}}
             <div class="space-y-6 lg:col-span-7">
                 <section class="rounded-2xl border border-[#E5ECE9] bg-white p-6 space-y-4">
