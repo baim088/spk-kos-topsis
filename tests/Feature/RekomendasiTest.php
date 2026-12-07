@@ -6,6 +6,7 @@ use App\Enums\JenisKos;
 use App\Models\Kos;
 use App\Models\Kriteria;
 use App\Models\NilaiKos;
+use App\Models\Pengaturan;
 use App\Models\User;
 use Database\Seeders\KriteriaSeeder;
 use Database\Seeders\PengaturanSeeder;
@@ -172,6 +173,63 @@ class RekomendasiTest extends TestCase
             ->assertSee('Kos Admin Satu');
     }
 
+    public function test_rekomendasi_guards_missing_campus_extreme_weights_and_price_distance_bounds(): void
+    {
+        $this->seed([PengaturanSeeder::class, KriteriaSeeder::class]);
+        $kriteriaMap = Kriteria::query()->pluck('id', 'kunci_sistem');
+
+        $kosMurahDekat = Kos::factory()->create(['nama' => 'Kos Terjangkau Dekat', 'jenis_kelamin' => JenisKos::Campur, 'aktif' => true]);
+        $this->isiSemuaNilai($kosMurahDekat, $kriteriaMap, 800000, 0.5, 12, 4, 1, 2);
+
+        $kosMurahDekatDua = Kos::factory()->create(['nama' => 'Kos Terjangkau Dekat 2', 'jenis_kelamin' => JenisKos::Campur, 'aktif' => true]);
+        $this->isiSemuaNilai($kosMurahDekatDua, $kriteriaMap, 950000, 0.9, 10, 3, 1, 2);
+
+        $kosMahal = Kos::factory()->create(['nama' => 'Kos Di Luar Anggaran', 'jenis_kelamin' => JenisKos::Campur, 'aktif' => true]);
+        $this->isiSemuaNilai($kosMahal, $kriteriaMap, 2500000, 0.4, 16, 6, 1, 3);
+
+        // Landing page menampilkan pratinjau peringkat teratas saat >= 2 data lengkap
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Kos Terjangkau Dekat')
+            ->assertSee('Peringkat Teratas Saat Ini (Bobot Default)');
+
+        // Bobot ekstrem (overflow) dan total nol ditolak validasi Request
+        $this->from('/rekomendasi')
+            ->post('/rekomendasi', [
+                'bobot' => [$kriteriaMap[Kriteria::KUNCI_HARGA] => '1e308'],
+            ])
+            ->assertRedirect('/rekomendasi')
+            ->assertSessionHasErrors("bobot.{$kriteriaMap[Kriteria::KUNCI_HARGA]}");
+
+        $this->from('/rekomendasi')
+            ->post('/rekomendasi', [
+                'bobot' => [$kriteriaMap[Kriteria::KUNCI_HARGA] => '0'],
+            ])
+            ->assertRedirect('/rekomendasi')
+            ->assertSessionHasErrors('bobot');
+
+        // Batas harga dan jarak benar-benar menyaring alternatif di luar ambang
+        $this->post('/rekomendasi', [
+            'jenis' => 'semua',
+            'harga_maksimum' => '1000000',
+            'jarak_maksimum' => '1.0',
+        ])->assertRedirect('/rekomendasi/hasil');
+
+        $this->get('/rekomendasi/hasil')
+            ->assertOk()
+            ->assertSee('Kos Terjangkau Dekat')
+            ->assertDontSee('Kos Di Luar Anggaran');
+
+        // Jika koordinat kampus belum dikonfigurasi, POST rekomendasi mengembalikan ke form dengan flash error konfigurasi_invalid
+        Pengaturan::query()->delete();
+        $this->post('/rekomendasi', ['jenis' => 'semua'])
+            ->assertRedirect('/rekomendasi')
+            ->assertSessionHas('error', 'Koordinat lokasi kampus acuan belum dikonfigurasi oleh admin.');
+        $this->get('/rekomendasi')
+            ->assertOk()
+            ->assertSee('Koordinat lokasi kampus acuan belum dikonfigurasi oleh admin.');
+    }
+
     /**
      * @param  Collection<string, int>  $kriteriaMap
      */
@@ -201,5 +259,7 @@ class RekomendasiTest extends TestCase
                 'nilai' => $nilai,
             ]);
         }
+
+        $kos->forceFill(['data_lengkap' => true])->save();
     }
 }

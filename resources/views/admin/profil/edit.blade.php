@@ -83,9 +83,9 @@
                         <dt class="text-[#526461]">Peran Akun</dt>
                         <dd class="font-semibold text-[#087A4D]">{{ $user->role?->label() ?? 'Administrator' }}</dd>
                     </div>
-                    <div class="flex items-center justify-between">
-                        <dt class="text-[#526461]">Email Login Aktif</dt>
-                        <dd class="font-medium text-[#172B29]">{{ $user->email }}</dd>
+                    <div class="flex items-center justify-between gap-3">
+                        <dt class="shrink-0 text-[#526461]">Email Login Aktif</dt>
+                        <dd class="min-w-0 truncate font-medium text-[#172B29]" title="{{ $user->email }}">{{ $user->email }}</dd>
                     </div>
                 </dl>
                 <p class="pt-1 text-xs leading-relaxed text-[#526461]">

@@ -190,6 +190,13 @@ function initDrawers() {
                 close(true);
             }
         });
+
+        const desktopMq = window.matchMedia('(min-width: 1024px)');
+        desktopMq.addEventListener('change', (event) => {
+            if (event.matches && !drawer.classList.contains('hidden')) {
+                close(false);
+            }
+        });
     });
 }
 
@@ -300,6 +307,17 @@ function initWeightControls() {
     const totalEl = form.querySelector('[data-weight-total]');
     const statusEl = form.querySelector('[data-weight-status]');
     const submitBtn = form.querySelector('button[type="submit"]');
+    const configValid = form.getAttribute('data-config-valid') !== '0';
+
+    const formatWeight = (rawValue) => {
+        const parsed = parseFloat(rawValue);
+        if (Number.isNaN(parsed)) {
+            return '0.00';
+        }
+        const trimmed = parsed.toFixed(4).replace(/0+$/, '');
+        const [intPart, decPart = ''] = trimmed.split('.');
+        return `${intPart}.${decPart.padEnd(2, '0')}`;
+    };
 
     const updateSummary = () => {
         let total = 0;
@@ -337,7 +355,7 @@ function initWeightControls() {
         }
 
         if (submitBtn) {
-            submitBtn.disabled = hasNegative || total <= 0;
+            submitBtn.disabled = !configValid || hasNegative || total <= 0;
         }
     };
 
@@ -369,11 +387,11 @@ function initWeightControls() {
             numberInputs.forEach((input) => {
                 const def = input.getAttribute('data-default-weight');
                 if (def !== null) {
-                    input.value = parseFloat(def).toFixed(2);
+                    input.value = formatWeight(def);
                     const sliderId = input.getAttribute('data-sync-slider');
                     const slider = sliderId ? document.getElementById(sliderId) : null;
                     if (slider) {
-                        slider.value = def;
+                        slider.value = String(Math.min(1, Math.max(0, parseFloat(def) || 0)));
                     }
                 }
             });
@@ -423,6 +441,9 @@ function initCsvDropzone() {
     ['dragleave', 'drop'].forEach((evt) => {
         dropzone.addEventListener(evt, (event) => {
             event.preventDefault();
+            if (evt === 'dragleave' && event.relatedTarget instanceof Node && dropzone.contains(event.relatedTarget)) {
+                return;
+            }
             dropzone.classList.remove('border-[#087A4D]', 'bg-[#E8F6EF]/40');
         });
     });
@@ -474,4 +495,8 @@ function initLiveHaversinePreview() {
 
     latInput.addEventListener('input', recalc);
     lngInput.addEventListener('input', recalc);
+
+    if (latInput.value !== '' && lngInput.value !== '') {
+        recalc();
+    }
 }

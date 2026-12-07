@@ -141,4 +141,26 @@ class AuthTest extends TestCase
 
         $this->assertTrue(Hash::check('passwordbaru123', $admin->fresh()->password));
     }
+
+    public function test_login_rate_limiting_and_unauthenticated_profile_or_simulation_routes(): void
+    {
+        $this->get('/admin/profil')->assertRedirect('/login');
+        $this->get('/admin/password')->assertRedirect('/login');
+        $this->get('/admin/rekomendasi')->assertRedirect('/login');
+
+        User::factory()->create([
+            'email' => 'throttle@spkkos.test',
+            'password' => Hash::make('rahasia123'),
+        ]);
+
+        for ($i = 0; $i < 5; $i++) {
+            $this->from('/login')
+                ->post('/login', ['email' => 'throttle@spkkos.test', 'password' => 'salah'])
+                ->assertRedirect('/login');
+        }
+
+        $this->from('/login')
+            ->post('/login', ['email' => 'throttle@spkkos.test', 'password' => 'salah'])
+            ->assertStatus(429);
+    }
 }

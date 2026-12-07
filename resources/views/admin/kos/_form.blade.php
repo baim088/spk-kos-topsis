@@ -36,7 +36,7 @@
                     @php $selectedJenis = old('jenis_kelamin', $kos?->jenis_kelamin?->value ?? \App\Enums\JenisKos::Putra->value); @endphp
                     <div class="mt-1.5 grid grid-cols-3 gap-2">
                         @foreach ($jenisOptions as $opsi)
-                            <label class="flex min-h-[44px] items-center justify-center rounded-lg border px-2 text-xs font-semibold transition-colors duration-150 has-[:checked]:border-[#087A4D] has-[:checked]:bg-[#E8F6EF] has-[:checked]:text-[#087A4D] border-[#E5ECE9] bg-white text-[#172B29] hover:bg-[#F3F6F5]">
+                            <label class="flex min-h-[44px] cursor-pointer items-center justify-center rounded-lg border px-2 text-xs font-semibold transition-colors duration-150 has-[:checked]:border-[#087A4D] has-[:checked]:bg-[#E8F6EF] has-[:checked]:text-[#087A4D] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#34C985] has-[:focus-visible]:ring-offset-1 border-[#E5ECE9] bg-white text-[#172B29] hover:bg-[#F3F6F5]">
                                 <input type="radio" name="jenis_kelamin" value="{{ $opsi->value }}" class="sr-only" @checked($selectedJenis === $opsi->value)>
                                 <span>{{ $opsi->label() }}</span>
                             </label>

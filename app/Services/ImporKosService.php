@@ -166,7 +166,7 @@ class ImporKosService
                         'longitude' => $parsed['longitude'],
                         'deskripsi' => $parsed['deskripsi'],
                         'tautan_sumber' => $parsed['tautan_sumber'],
-                        'aktif' => true,
+                        'aktif' => $kosEksisting !== null ? $kosEksisting->aktif : true,
                     ];
 
                     if ($kosEksisting !== null) {
@@ -292,11 +292,11 @@ class ImporKosService
      *     data: array{
      *         nama: string,
      *         alamat: string,
-     *         jenis: string,
-     *         url_sumber: string|null,
+     *         jenis_kelamin: string,
+     *         tautan_sumber: string|null,
      *         latitude: float,
      *         longitude: float,
-     *         fasilitas_teks: string|null,
+     *         deskripsi: string|null,
      *         nilai: array<string, float|null>
      *     }
      * }
@@ -304,10 +304,13 @@ class ImporKosService
     private function validasiBaris(array $data): array
     {
         $errors = [];
+        $nilaiMaksimal = 9999999999.9999;
 
         $nama = trim($data['nama'] ?? '');
         if ($nama === '') {
             $errors[] = 'Nama kos kosong.';
+        } elseif (mb_strlen($nama) > 255) {
+            $errors[] = 'Nama kos maksimal 255 karakter.';
         }
 
         $alamat = trim($data['alamat'] ?? '');
@@ -315,16 +318,19 @@ class ImporKosService
             $errors[] = 'Alamat kosong.';
         }
 
-        $jenis = strtolower(trim($data['jenis'] ?? $data['jenis_kelamin'] ?? ''));
+        $jenisRaw = $this->ambilNilaiPertama($data, ['jenis', 'jenis_kelamin']);
+        $jenis = strtolower($jenisRaw);
         if (! in_array($jenis, array_column(JenisKos::cases(), 'value'), true)) {
             $errors[] = 'Jenis kos harus putra, putri, atau campur.';
         }
 
-        $urlRaw = trim($data['url_sumber'] ?? $data['tautan_sumber'] ?? '');
+        $urlRaw = $this->ambilNilaiPertama($data, ['url_sumber', 'tautan_sumber']);
         $tautanSumber = $urlRaw !== '' ? $urlRaw : null;
         if ($tautanSumber !== null) {
             $skema = strtolower((string) parse_url($tautanSumber, PHP_URL_SCHEME));
-            if (filter_var($tautanSumber, FILTER_VALIDATE_URL) === false || ! in_array($skema, ['http', 'https'], true)) {
+            if (mb_strlen($tautanSumber) > 255) {
+                $errors[] = 'Tautan sumber maksimal 255 karakter.';
+            } elseif (filter_var($tautanSumber, FILTER_VALIDATE_URL) === false || ! in_array($skema, ['http', 'https'], true)) {
                 $errors[] = 'Tautan sumber tidak valid (harus http/https).';
             }
         }
@@ -334,13 +340,13 @@ class ImporKosService
         $lat = 0.0;
         $lng = 0.0;
 
-        if ($latRaw === '' || ! is_numeric($latRaw) || (float) $latRaw < -90.0 || (float) $latRaw > 90.0) {
+        if ($latRaw === '' || ! is_numeric($latRaw) || ! is_finite((float) $latRaw) || (float) $latRaw < -90.0 || (float) $latRaw > 90.0) {
             $errors[] = 'Latitude wajib berupa angka antara -90 dan 90.';
         } else {
             $lat = (float) $latRaw;
         }
 
-        if ($lngRaw === '' || ! is_numeric($lngRaw) || (float) $lngRaw < -180.0 || (float) $lngRaw > 180.0) {
+        if ($lngRaw === '' || ! is_numeric($lngRaw) || ! is_finite((float) $lngRaw) || (float) $lngRaw < -180.0 || (float) $lngRaw > 180.0) {
             $errors[] = 'Longitude wajib berupa angka antara -180 dan 180.';
         } else {
             $lng = (float) $lngRaw;
@@ -350,8 +356,10 @@ class ImporKosService
         $harga = null;
         if ($hargaRaw === '') {
             $errors[] = 'Harga sewa wajib diisi.';
-        } elseif (! is_numeric($hargaRaw) || (float) $hargaRaw < 0.0) {
+        } elseif (! is_numeric($hargaRaw) || ! is_finite((float) $hargaRaw) || (float) $hargaRaw < 0.0) {
             $errors[] = 'Harga sewa harus berupa angka non-negatif.';
+        } elseif ((float) $hargaRaw > $nilaiMaksimal) {
+            $errors[] = 'Harga sewa melebihi batas maksimum penyimpanan (9.999.999.999).';
         } else {
             $harga = (float) $hargaRaw;
         }
@@ -372,8 +380,15 @@ class ImporKosService
                 continue;
             }
 
-            if (! is_numeric($raw) || (float) $raw < 0.0) {
+            if (! is_numeric($raw) || ! is_finite((float) $raw) || (float) $raw < 0.0) {
                 $errors[] = "{$label} harus berupa angka non-negatif.";
+                $nilaiKriteria[$kolom] = null;
+
+                continue;
+            }
+
+            if ((float) $raw > $nilaiMaksimal) {
+                $errors[] = "{$label} melebihi batas maksimum penyimpanan (9.999.999.999).";
                 $nilaiKriteria[$kolom] = null;
 
                 continue;
@@ -382,7 +397,7 @@ class ImporKosService
             $nilaiKriteria[$kolom] = (float) $raw;
         }
 
-        $fasilitasRaw = trim($data['fasilitas_teks'] ?? $data['deskripsi'] ?? '');
+        $fasilitasRaw = $this->ambilNilaiPertama($data, ['fasilitas_teks', 'deskripsi']);
 
         return [
             'valid' => $errors === [],
@@ -398,6 +413,22 @@ class ImporKosService
                 'nilai' => $nilaiKriteria,
             ],
         ];
+    }
+
+    /**
+     * @param  array<string, string>  $data
+     * @param  list<string>  $kandidatKunci
+     */
+    private function ambilNilaiPertama(array $data, array $kandidatKunci): string
+    {
+        foreach ($kandidatKunci as $kunci) {
+            $nilai = trim($data[$kunci] ?? '');
+            if ($nilai !== '') {
+                return $nilai;
+            }
+        }
+
+        return '';
     }
 
     /**

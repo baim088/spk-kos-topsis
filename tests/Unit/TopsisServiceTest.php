@@ -163,4 +163,21 @@ class TopsisServiceTest extends TestCase
         $this->assertCount(100, $result['hasil']);
         $this->assertLessThan(2.0, $durasi);
     }
+
+    public function test_rejects_non_finite_weights(): void
+    {
+        $service = new TopsisService;
+        $kriteria = [
+            ['id' => 1, 'kode' => 'C1', 'nama' => 'Harga', 'tipe' => 'cost', 'bobot' => INF],
+            ['id' => 2, 'kode' => 'C2', 'nama' => 'Luas', 'tipe' => 'benefit', 'bobot' => 1.0],
+        ];
+        $alternatif = [
+            ['id' => 1, 'nama' => 'Kos A', 'nilai' => [1 => 100.0, 2 => 10.0]],
+            ['id' => 2, 'nama' => 'Kos B', 'nilai' => [1 => 200.0, 2 => 12.0]],
+        ];
+
+        $this->expectException(InvalidArgumentException::class);
+
+        $service->hitungMatriks($alternatif, $kriteria);
+    }
 }

@@ -128,7 +128,7 @@ class Kos extends Model
 
     public static function buatSlugUnik(string $nama, ?int $abaikanId = null): string
     {
-        $dasar = Str::slug($nama);
+        $dasar = Str::limit(Str::slug($nama), 240, '');
         if ($dasar === '') {
             $dasar = 'kos';
         }

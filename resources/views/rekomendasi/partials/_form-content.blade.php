@@ -40,7 +40,14 @@
         <x-alert type="danger" :message="$errors->first()" />
     @endif
 
-    <form method="POST" action="{{ route("{$routePrefix}.hitung") }}" class="space-y-6" data-weight-form data-prevent-double-submit>
+    <form
+        method="POST"
+        action="{{ route("{$routePrefix}.hitung") }}"
+        class="space-y-6"
+        data-weight-form
+        data-config-valid="{{ $konfigurasiValid ? '1' : '0' }}"
+        data-prevent-double-submit
+    >
         @csrf
 
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
@@ -61,12 +68,12 @@
                     <div>
                         <span class="block text-sm font-medium text-[#172B29]">Jenis Kos</span>
                         <div class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
-                            <label class="flex min-h-[44px] items-center justify-center rounded-lg border px-3 text-sm font-medium transition-colors duration-150 has-[:checked]:border-[#087A4D] has-[:checked]:bg-[#E8F6EF] has-[:checked]:text-[#087A4D] border-[#E5ECE9] bg-white text-[#172B29] hover:bg-[#F3F6F5]">
+                            <label class="flex min-h-[44px] cursor-pointer items-center justify-center rounded-lg border px-3 text-sm font-medium transition-colors duration-150 has-[:checked]:border-[#087A4D] has-[:checked]:bg-[#E8F6EF] has-[:checked]:text-[#087A4D] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#34C985] has-[:focus-visible]:ring-offset-1 border-[#E5ECE9] bg-white text-[#172B29] hover:bg-[#F3F6F5]">
                                 <input type="radio" name="jenis" value="semua" class="sr-only" @checked($selectedJenis === 'semua')>
                                 <span>Semua Jenis</span>
                             </label>
                             @foreach ($jenisOptions as $opsi)
-                                <label class="flex min-h-[44px] items-center justify-center rounded-lg border px-3 text-sm font-medium transition-colors duration-150 has-[:checked]:border-[#087A4D] has-[:checked]:bg-[#E8F6EF] has-[:checked]:text-[#087A4D] border-[#E5ECE9] bg-white text-[#172B29] hover:bg-[#F3F6F5]">
+                                <label class="flex min-h-[44px] cursor-pointer items-center justify-center rounded-lg border px-3 text-sm font-medium transition-colors duration-150 has-[:checked]:border-[#087A4D] has-[:checked]:bg-[#E8F6EF] has-[:checked]:text-[#087A4D] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#34C985] has-[:focus-visible]:ring-offset-1 border-[#E5ECE9] bg-white text-[#172B29] hover:bg-[#F3F6F5]">
                                     <input type="radio" name="jenis" value="{{ $opsi->value }}" class="sr-only" @checked($selectedJenis === $opsi->value)>
                                     <span>{{ $opsi->label() }}</span>
                                 </label>
@@ -175,8 +182,15 @@
                                 @php
                                     $bobotSesi = $sesiInput['bobot'][$kriteria->id] ?? null;
                                     $nilaiAwal = old("bobot.{$kriteria->id}", $bobotSesi !== null ? $bobotSesi : $kriteria->bobot);
-                                    $formattedBobot = number_format((float) $nilaiAwal, 2, '.', '');
-                                    $defaultBobot = number_format((float) $kriteria->bobot, 2, '.', '');
+                                    $formatDesimal = static function (float $angka): string {
+                                        $teks = number_format($angka, 4, '.', '');
+                                        $bagian = explode('.', $teks);
+                                        $pecahan = rtrim($bagian[1] ?? '', '0');
+
+                                        return $bagian[0].'.'.str_pad($pecahan, 2, '0');
+                                    };
+                                    $formattedBobot = $formatDesimal((float) $nilaiAwal);
+                                    $defaultBobot = $formatDesimal((float) $kriteria->bobot);
                                 @endphp
                                 <div class="rounded-xl border border-[#E5ECE9] p-4">
                                     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -217,7 +231,7 @@
                                                 name="bobot[{{ $kriteria->id }}]"
                                                 type="number"
                                                 min="0"
-                                                step="0.01"
+                                                step="0.0001"
                                                 value="{{ $formattedBobot }}"
                                                 data-weight-input
                                                 data-sync-slider="bobot-slider-{{ $kriteria->id }}"

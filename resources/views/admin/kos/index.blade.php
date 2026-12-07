@@ -132,6 +132,13 @@
                             actionLabel="Reset Filter"
                             :actionUrl="route('admin.kos.index')"
                         />
+                    @elseif ($daftarKos->currentPage() > 1)
+                        <x-empty-state
+                            title="Halaman tidak ditemukan"
+                            description="Nomor halaman melebihi jumlah data kos yang tersedia."
+                            actionLabel="Kembali ke Halaman 1"
+                            :actionUrl="route('admin.kos.index')"
+                        />
                     @else
                         <div class="rounded-2xl border border-[#E5ECE9] bg-[#F3F6F5]/50 px-6 py-10 text-center">
                             <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#E8F6EF] text-[#087A4D]">

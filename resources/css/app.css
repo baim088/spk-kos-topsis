@@ -73,7 +73,6 @@
 }
 
 [data-flow-card]:hover .flow-card-detail,
-[data-flow-card]:focus-within .flow-card-detail,
 [data-flow-card][data-flow-open='true'] .flow-card-detail {
     grid-template-rows: 1fr;
     opacity: 1;

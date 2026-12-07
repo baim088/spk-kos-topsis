@@ -41,7 +41,7 @@ class PengaturanController extends Controller
     {
         $data = $request->validated();
 
-        DB::transaction(function () use ($data): void {
+        $jumlahDiperbarui = DB::transaction(function () use ($data, $jarakService): int {
             Pengaturan::tetapkan(
                 Pengaturan::KUNCI_KAMPUS_NAMA,
                 $data['kampus_nama'],
@@ -57,9 +57,9 @@ class PengaturanController extends Controller
                 (string) $data['kampus_lng'],
                 'Koordinat garis bujur (longitude) titik acuan kampus.'
             );
-        });
 
-        $jumlahDiperbarui = $jarakService->hitungUlangSemuaKos();
+            return $jarakService->hitungUlangSemuaKos();
+        });
 
         return redirect()
             ->route('admin.pengaturan.edit')

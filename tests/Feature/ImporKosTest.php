@@ -72,4 +72,47 @@ class ImporKosTest extends TestCase
         $content = $response->streamedContent();
         $this->assertStringContainsString('nama,alamat,jenis,url_sumber,latitude,longitude,harga', $content);
     }
+
+    public function test_csv_import_handles_missing_headers_oversized_fields_semicolon_bom_and_preserves_inactive_status(): void
+    {
+        $admin = User::factory()->create();
+        $this->seed([PengaturanSeeder::class, KriteriaSeeder::class]);
+
+        $missingHeaderCsv = UploadedFile::fake()->createWithContent('bad-header.csv', "nama,alamat\nKos Tanpa Kolom,Jl. A");
+        $this->actingAs($admin)
+            ->post('/admin/impor', ['file_csv' => $missingHeaderCsv])
+            ->assertRedirect('/admin/impor')
+            ->assertSessionHas('hasil_impor', fn (array $hasil): bool => $hasil['status_header'] === false);
+
+        $kosNonaktif = Kos::factory()->nonaktif()->create([
+            'nama' => 'Kos Nonaktif Awal',
+            'tautan_sumber' => 'https://mamikos.com/room/tetap-nonaktif',
+        ]);
+
+        $namaPanjang = str_repeat('A', 260);
+        $urlPanjang = 'https://mamikos.com/room/'.str_repeat('x', 240);
+        $bomSemicolonCsv = "\xEF\xBB\xBF".implode("\n", [
+            'nama;alamat;jenis_kelamin;tautan_sumber;latitude;longitude;harga;luas_m2;jumlah_fasilitas_kamar;kamar_mandi_dalam;skor_keamanan;deskripsi',
+            "{$namaPanjang};Jl. Panjang;putra;https://mamikos.com/room/terlalu-panjang;-6.3450;106.6920;1000000;12;3;1;2;\"AC\"",
+            "Kos URL Panjang;Jl. URL;putri;{$urlPanjang};-6.3450;106.6920;1000000;12;3;1;2;\"AC\"",
+            'Kos Harga Over;Jl. Over;campur;https://mamikos.com/room/over;-6.3450;106.6920;99999999999;12;3;1;2;"AC"',
+            'Kos Nonaktif Update;Jl. Diperbarui;campur;https://mamikos.com/room/tetap-nonaktif;-6.3450;106.6920;1250000;12;4;1;2;"AC, WiFi"',
+        ]);
+
+        $file = UploadedFile::fake()->createWithContent('bom-semicolon.csv', $bomSemicolonCsv);
+
+        $response = $this->actingAs($admin)->post('/admin/impor', ['file_csv' => $file]);
+
+        $response->assertRedirect('/admin/impor');
+        $response->assertSessionHas('hasil_impor', function (array $hasil): bool {
+            return $hasil['status_header'] === true
+                && $hasil['total_baris'] === 4
+                && $hasil['berhasil'] === 1
+                && $hasil['gagal'] === 3;
+        });
+
+        $kosSegar = $kosNonaktif->fresh();
+        $this->assertSame('Kos Nonaktif Update', $kosSegar->nama);
+        $this->assertFalse($kosSegar->aktif);
+    }
 }

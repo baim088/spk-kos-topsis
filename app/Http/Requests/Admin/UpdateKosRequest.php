@@ -49,7 +49,7 @@ class UpdateKosRequest extends FormRequest
             'deskripsi' => ['nullable', 'string', 'max:2000'],
             'aktif' => ['boolean'],
             'nilai' => ['nullable', 'array'],
-            'nilai.*' => ['nullable', 'numeric', 'min:0'],
+            'nilai.*' => ['nullable', 'numeric', 'min:0', 'max:9999999999'],
         ];
     }
 }

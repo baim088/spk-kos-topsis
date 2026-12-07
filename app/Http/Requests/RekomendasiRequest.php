@@ -33,10 +33,10 @@ class RekomendasiRequest extends FormRequest
     {
         return [
             'jenis' => ['nullable', Rule::in(['semua', 'putra', 'putri', 'campur'])],
-            'harga_maksimum' => ['nullable', 'numeric', 'min:0'],
-            'jarak_maksimum' => ['nullable', 'numeric', 'min:0'],
+            'harga_maksimum' => ['nullable', 'numeric', 'min:0', 'max:9999999999'],
+            'jarak_maksimum' => ['nullable', 'numeric', 'min:0', 'max:9999999999'],
             'bobot' => ['nullable', 'array'],
-            'bobot.*' => ['nullable', 'numeric', 'min:0'],
+            'bobot.*' => ['nullable', 'numeric', 'min:0', 'max:1000000'],
         ];
     }
 

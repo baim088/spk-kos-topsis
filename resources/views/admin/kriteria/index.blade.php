@@ -46,7 +46,12 @@
                         @elseif ($bobotValid)
                             Akumulasi bobot seluruh kriteria aktif telah bernilai tepat 100%. Matriks terbobot TOPSIS siap dihitung.
                         @else
-                            Akumulasi bobot aktif saat ini {{ round($totalBobotAktif * 100) }}%. Jalankan Normalisasi Bobot untuk menyesuaikan proporsi otomatis menjadi 100%.
+                            @php
+                                $persenAkumulasi = abs($totalBobotAktif - 1.0) > 0.0001 && round($totalBobotAktif * 100) === 100.0
+                                    ? number_format($totalBobotAktif * 100, 2, ',', '.')
+                                    : (string) round($totalBobotAktif * 100);
+                            @endphp
+                            Akumulasi bobot aktif saat ini {{ $persenAkumulasi }}%. Jalankan Normalisasi Bobot untuk menyesuaikan proporsi otomatis menjadi 100%.
                         @endif
                     </p>
                 </div>
@@ -204,20 +209,26 @@
                                                 Edit
                                             </a>
 
-                                            <form method="POST" action="{{ route('admin.kriteria.destroy', $kriteria) }}">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button
-                                                    type="submit"
-                                                    data-confirm-trigger
-                                                    data-confirm-title="Hapus Kriteria {{ $kriteria->kode }}"
-                                                    data-confirm-message="Menghapus kriteria {{ $kriteria->kode }} ({{ $kriteria->nama }}) juga akan menghapus seluruh nilai kriteria terkait pada setiap data kos. Lanjutkan?"
-                                                    data-confirm-action="Hapus Kriteria"
-                                                    class="inline-flex min-h-[38px] items-center rounded-lg border border-[#FEE2E2] bg-[#FEE2E2] px-3 text-xs font-semibold text-[#991B1B] hover:bg-[#FECACA]"
-                                                >
-                                                    Hapus
-                                                </button>
-                                            </form>
+                                            @if ($kriteria->kunci_sistem === null)
+                                                <form method="POST" action="{{ route('admin.kriteria.destroy', $kriteria) }}">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button
+                                                        type="submit"
+                                                        data-confirm-trigger
+                                                        data-confirm-title="Hapus Kriteria {{ $kriteria->kode }}"
+                                                        data-confirm-message="Menghapus kriteria {{ $kriteria->kode }} ({{ $kriteria->nama }}) juga akan menghapus seluruh nilai kriteria terkait pada setiap data kos. Lanjutkan?"
+                                                        data-confirm-action="Hapus Kriteria"
+                                                        class="inline-flex min-h-[38px] items-center rounded-lg border border-[#FEE2E2] bg-[#FEE2E2] px-3 text-xs font-semibold text-[#991B1B] hover:bg-[#FECACA]"
+                                                    >
+                                                        Hapus
+                                                    </button>
+                                                </form>
+                                            @else
+                                                <span class="inline-flex min-h-[38px] items-center rounded-lg border border-[#E5ECE9] bg-[#F3F6F5] px-3 text-xs font-medium text-[#526461]" title="Kriteria inti sistem tidak dapat dihapus">
+                                                    Inti Sistem
+                                                </span>
+                                            @endif
                                         </div>
                                     </td>
                                 </tr>

@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\TipeKriteria;
 use App\Models\Kos;
 use App\Models\Kriteria;
+use App\Models\Pengaturan;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use InvalidArgumentException;
 
@@ -63,6 +64,14 @@ class TopsisService
             'harga_maksimum' => $hargaMaksimum,
             'jarak_maksimum' => $jarakMaksimum,
         ];
+
+        if (Pengaturan::koordinatKampus() === null) {
+            return $this->bangunResponsGagal(
+                'konfigurasi_invalid',
+                'Koordinat lokasi kampus acuan belum dikonfigurasi oleh admin.',
+                $normalizedFilter
+            );
+        }
 
         $kriteriaAktif = Kriteria::query()->aktif()->terurut()->get();
 
@@ -396,8 +405,8 @@ class TopsisService
                 $bobot = (float) $bobotOverride[$kriteria->kode];
             }
 
-            if ($bobot < 0.0) {
-                throw new InvalidArgumentException("Bobot kriteria {$kriteria->nama} tidak boleh negatif.");
+            if (! is_finite($bobot) || $bobot < 0.0) {
+                throw new InvalidArgumentException("Bobot kriteria {$kriteria->nama} harus berupa angka non-negatif yang valid.");
             }
 
             $total += $bobot;
@@ -412,7 +421,7 @@ class TopsisService
             ];
         }
 
-        if ($total <= 0.0) {
+        if (! is_finite($total) || $total <= 0.0) {
             throw new InvalidArgumentException('Total bobot kriteria aktif harus lebih dari 0.');
         }
 
@@ -442,8 +451,8 @@ class TopsisService
 
         foreach ($kriteria as $item) {
             $bobotAwal = (float) ($item['bobot_normal'] ?? $item['bobot_awal'] ?? $item['bobot'] ?? 0.0);
-            if ($bobotAwal < 0.0) {
-                throw new InvalidArgumentException('Bobot kriteria tidak boleh negatif.');
+            if (! is_finite($bobotAwal) || $bobotAwal < 0.0) {
+                throw new InvalidArgumentException('Bobot kriteria harus berupa angka non-negatif yang valid.');
             }
             $total += $bobotAwal;
             $prepared[] = [
@@ -458,7 +467,7 @@ class TopsisService
             ];
         }
 
-        if ($total <= 0.0) {
+        if (! is_finite($total) || $total <= 0.0) {
             throw new InvalidArgumentException('Total bobot kriteria harus lebih dari 0.');
         }
 

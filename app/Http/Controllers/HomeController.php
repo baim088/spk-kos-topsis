@@ -18,7 +18,7 @@ class HomeController extends Controller
         $jumlahKosLengkap = Kos::query()->aktif()->where('data_lengkap', true)->count();
 
         $ringkasanTopsis = null;
-        if ($jumlahKosLengkap >= 2 && $kriteriaAktif->isNotEmpty() && (float) $kriteriaAktif->sum('bobot') > 0.0) {
+        if ($kampus !== null && $jumlahKosLengkap >= 2 && $kriteriaAktif->isNotEmpty() && (float) $kriteriaAktif->sum('bobot') > 0.0) {
             $hasil = $topsisService->rekomendasi();
             if (($hasil['status'] ?? null) === 'sukses') {
                 $ringkasanTopsis = $hasil;

@@ -92,4 +92,37 @@ class KriteriaTest extends TestCase
             ->assertOk()
             ->assertSee('Bobot sesuai (100%)');
     }
+
+    public function test_core_system_kriteria_cannot_be_deleted_and_normalization_handles_invalid_states(): void
+    {
+        $admin = User::factory()->create();
+        $this->seed(KriteriaSeeder::class);
+
+        $harga = Kriteria::query()->where('kunci_sistem', Kriteria::KUNCI_HARGA)->firstOrFail();
+
+        $this->actingAs($admin)
+            ->delete("/admin/kriteria/{$harga->id}")
+            ->assertRedirect('/admin/kriteria')
+            ->assertSessionHas('error');
+
+        $this->assertModelExists($harga);
+
+        $this->actingAs($admin)
+            ->get('/admin/kriteria?cari=C1&tipe=cost')
+            ->assertOk()
+            ->assertSee('Harga Sewa')
+            ->assertDontSee('Luas Kamar');
+
+        Kriteria::query()->update(['bobot' => 0]);
+        $this->actingAs($admin)
+            ->post('/admin/kriteria/normalisasi')
+            ->assertRedirect('/admin/kriteria')
+            ->assertSessionHas('error');
+
+        Kriteria::query()->update(['aktif' => false]);
+        $this->actingAs($admin)
+            ->post('/admin/kriteria/normalisasi')
+            ->assertRedirect('/admin/kriteria')
+            ->assertSessionHas('error');
+    }
 }
